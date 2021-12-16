@@ -7,15 +7,15 @@ Linux Bridge supports the following bridges types, defined by 1EEE 802.1Q standa
 
 ## Bridge Device Configuration
 * Create a Bridge (By default linux bridge is VLAN-unaware):  
-`$ ip link add name br0 type bridge`
+`ip link add name br0 type bridge`
 * Delete a Bridge:  
-  `$ip link del dev br0`
+`ip link del dev br0`
 * Make a Bridge VLAN-aware:  
-`$ ip link set dev br0 type bridge vlan_filtering 1`
+`ip link set dev br0 type bridge vlan_filtering 1`
 
 A Linux bridge forwards packets based on FDB data.  
 * To display bridge FDB data:  
-`$ bridge fdb`  
+`bridge fdb`  
 Output:  
 `52:54:00:12:35:01 dev sw1p1 master br0 permanent`  
 `00:02:00:00:02:00 dev sw1p1 master br0 offload`   
@@ -31,25 +31,25 @@ Output:
 `01:00:5e:00:00:01 dev br0 self permanent`  
 `33:33:ff:12:35:01 dev br0 self permanent`  
 
-Entries with `offload` flag are externally learned entries (hardware FDB)
+Entries with `offload` and `extern_learn` flags are externally learned entries (hardware FDB)
 
 ## Bridge Membership Configuration
 * Adding a net device port to the bridge  
-`$ ip link set dev sw0p1 master br`  
+`ip link set dev sw0p1 master br`  
 * Removing a net device port from the bridge   
-`$ ip link set dev sw0p1 nomaster`  
+`ip link set dev sw0p1 nomaster`  
 ## VLAN-Aware Configuration  
 * Adding 2 ports (sw0p1 and sw0p2) to a VLAN-aware bridge  
-`$ ip link set dev br0 type bridge vlan_filtering 1`  
-`$ ip link set dev sw0p1 master br0`  
-`$ ip link set dev sw0p2 master br0`  
+`ip link set dev br0 type bridge vlan_filtering 1`  
+`ip link set dev sw0p1 master br0`  
+`ip link set dev sw0p2 master br0`  
 * Show PVID of a port. By default, ingress/egress untagged packets use the default port PVID.  
-`$ bridge vlan show dev sw0p1` 
+`bridge vlan show dev sw0p1` 
 `port         vlan ids` 
 `sw0p1         1     PVID Egress Untagged`  
 * Add a port to a VLAN  
-`$ bridge vlan add vid 20 dev sw0p1`  
-`$ bridge vlan show dev sw0p1`  
+`bridge vlan add vid 20 dev sw0p1`  
+`bridge vlan show dev sw0p1`  
 Output:  
 `port         vlan ids`  
 `sw0p1           1   PVID Egress Untagged 20`  
@@ -63,10 +63,10 @@ Output:
 
 ## VLAN-Unaware Configurations  
 Multiple VLAN-unaware bridges can be created. This can be used, for example, to separate FDBs:  
-`$ ip link add name br1 type bridge`  
-`$ ip link add name br2 type bridge`  
-`$ ip link set dev swp1 master br1`  
-`$ ip link set dev swp2 master br2`  
+`ip link add name br1 type bridge`  
+`ip link add name br2 type bridge`  
+`ip link set dev swp1 master br1`  
+`ip link set dev swp2 master br2`  
 
 ## Bridge Port Configurations  
 The following bridge port attributes can be configured:
@@ -75,20 +75,19 @@ The following bridge port attributes can be configured:
 * Flooding – controls whether a given port floods unicast traffic for which there is no FDB entry. By default, this flag is on.  
 
 To set learning and flooding attributes:  
-`$ bridge link set dev DEV learning {on/off} flood {on/off}`  
+`bridge link set dev DEV learning {on/off} flood {on/off}`  
 
 ## Static and Sticky FDB Entries
 
 In Linux, FDB entries can be one of the following:  
 * A static FDB entry can be moved to a different port via learning.  
-*A sticky FDB entry does not change its port due to learning.  
+* A sticky FDB entry does not change its port due to learning.  
 Initially, all entries are treated as static. Once the first upstream patch is published, a request with changes to Switchdev fdb notification will add support for the entry type.
 
 * To add a static FDB entry:  
-`$ bridge fdb add ADDR dev DEV master static [sticky] [vlan VID]`  
+`bridge fdb add ADDR dev DEV master static [sticky] [vlan VID]`  
 * To delete the static FDB entry:  
-`$ bridge fdb delete ADDR dev DEV master static [vlan VID]`  
+`bridge fdb delete ADDR dev DEV master static [vlan VID]`  
 
 ## NOTES
-* By default, all ports are bound to a default bridge.
 * Changing bridge mode while switch ports are bound to it, generates an error. 
