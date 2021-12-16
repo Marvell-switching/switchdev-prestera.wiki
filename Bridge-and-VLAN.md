@@ -91,4 +91,3 @@ Initially, all entries are treated as static. Once the first upstream patch is p
 
 ## NOTES
 * Changing bridge mode while switch ports are bound to it, generates an error. 
-* Test 1
