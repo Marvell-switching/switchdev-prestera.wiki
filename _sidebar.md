@@ -22,7 +22,7 @@ Network Configurations
   - [Virtual Router Redundancy Protocol (VRRP)](virtual-router-redundancy-protocol-(vrrp))  
 - Quality of Service (QoS)
   - Control Plane Policing
-  - [Traffic Policing](traffic-policing)
+  - [Traffic Policing](Traffic-Policing)
   - Priority Mapping
 - Access Control Lists (ACL)
   - [ACL](ACL)
