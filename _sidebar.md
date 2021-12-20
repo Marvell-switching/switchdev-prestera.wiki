@@ -13,7 +13,7 @@ Network Configurations
 - Layer 2  
   - [Bridge and VLAN](bridge-and-vlan)  
   - [Link Aggregation (LAG)](link-aggregation-(lag))
-  - [STP Configuration](stp-configuration)
+  - [STP Configuration](STP-Configuration)
   - [Link Layer Discovery Protocol (LLDP)](link-layer-discovery-protocol-(lldp))  
 - Layer 3 
   - [Static Route](static-route)
