@@ -26,7 +26,7 @@ Network Configurations
   - Priority Mapping
 - Access Control Lists (ACL)
   - [ACL](ACL)
-  - [Shared Block Support](shared-block-support)
+  - [Shared Block Support](Shared-Block-Support)
   - [Multi-chain Support](Chain-Support)
   - [Chain Templates Support](Chain-Support#chain-template-support)
 - Network Address Translation (NAT)
