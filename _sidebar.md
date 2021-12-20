@@ -13,9 +13,9 @@ Network Configurations
 - Layer 2
   - [Bridge and VLAN](bridge-and-vlan)
   - [Link Aggregation (LAG)](link-aggregation-(lag))
-  - [STP Configuration](stp-configuration)
-  - [Link Layer Discovery Protocol (LLDP)](link-layer-discovery-protocol-(lldp))
-- Layer 3
+  - [STP Configuration](STP-Configuration)
+  - [Link Layer Discovery Protocol (LLDP)](link-layer-discovery-protocol-(lldp))  
+- Layer 3 
   - [Static Route](static-route)
   - [Virtual Router Interface (VRF)](virtual-router-interface-(vrf))
   - [Equal Cost Multi Path (ECMP)](equal-cost-multi-path-(ecmp))
@@ -26,9 +26,9 @@ Network Configurations
   - Priority Mapping
 - Access Control Lists (ACL)
   - [ACL](ACL)
-  - [Shared Block Support](shared-block-support)
-  - Chain Templates Support
-  - Multi-chain Support
+  - [Shared Block Support](Shared-Block-Support)
+  - [Multi-chain Support](Chain-Support)
+  - [Chain Templates Support](Chain-Support#chain-template-support)
 - Network Address Translation (NAT)
   - [NAT Overview](NAT-overview)
   - [Static (Stateless) NAT](Static-(Stateless)-NAT)
