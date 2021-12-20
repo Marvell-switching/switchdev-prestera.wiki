@@ -1,6 +1,6 @@
 ## Chain Support
 
-By default, when tc filter (rule) is added and the `chain` parameter is ommitted, `tc` assumes that chain 0 the default chain used by the user. Chain 0 is also the only chain that is processed by the ACL by default. To process rules in another chain, set the `goto` action of the filter in chain 0.
+By default, when tc filter (rule) is added and the `chain` parameter is omitted, `tc` assumes that chain 0 the default chain used by the user. Chain 0 is also the only chain that is processed by the ACL by default. To process rules in another chain, set the `goto` action of the filter in chain 0.
 
 To insert a filter into a specific chain, the `chain` parameter of `tc filter` command should be used:
 
@@ -32,13 +32,13 @@ tc chain show dev sw1p1 ingress
 tc chain del dev sw1p1 ingress chain 1
 ```
 
-### <a id="chain-support-limitations"></a> Assumtions and limitations
+### <a id="chain-support-limitations"></a> Assumptions and limitations
 
 * Only `flower` filter supports chaining.
 * Up to three chains are supported (chain index: 0, 1, 2).
 * Only forward `goto` chaining is supported. Setting a backward `goto` chain raises an error.
 * Setting a `goto` action on an unsupported chain sets the rule to be processed without modification, and no action is applied to packet-matching the rule (e.g., the packet will be processed by next pipeline engines). No error is raised by the 'tc' tool.
-* `goto` does not supprot multiple actions.
+* `goto` does not support multiple actions.
 
 ## Chain Template Support
 
@@ -72,11 +72,11 @@ tc chain add dev sw1p1 ingress chain 1 proto ip flower ip_proto udp src_port 150
 tc chain add dev sw1p1 ingress chain 2 src_mac 00:11:22:33:44:55
 ```
 
-### Assumtions and limitations
+### Assumptions and limitations
 
 Assumptions and limitations from [previous section](#chain-support-limitations) apply to templates as well.
 
-* If a chain template create fails by Switchdev driver, the command itself will not fail (kernel limitation). But, adding the harware rule into that chain will be rejected by the kernel and an error is returned.
+* If a chain template create fails by Switchdev driver, the command itself will not fail (kernel limitation). But, adding the hardware rule into that chain will be rejected by the kernel and an error is returned.
 * Maximum number of different chain templates is 6 per chain. But there is also one template reserved for NAT (this template is 20B key format) which is created in chain 1. So, the user can create 6 templates in chain 0, 5 templates in chain 1, and 6 templates in chain 2 (17 different templates in total).
 * Different chain templates - are templates that have different match criteria and those criteria do not fit into any existing templates. See [next](#chain-template-reuse) section for information on how to allocate templates.
 
