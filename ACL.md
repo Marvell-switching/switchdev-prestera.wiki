@@ -125,7 +125,7 @@ tc filter del dev sw1p1 root prio 1 handle 0x2 flower
 
 **NOTE:** Use `tc filter show dev sw1p1 root` command to determine which handle to use.
 
-To delete all rules from a specific qdisk, use the following command:
+To delete all rules from a specific qdisc, use the following command:
 ```
 tc filter del dev sw1p1 root
 ```
