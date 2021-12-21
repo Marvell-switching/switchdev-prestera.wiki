@@ -1,7 +1,7 @@
-The Linux devlink subsystem provides a flexible and easy to use subsystem for exposing a list of frames that can be trapped by the device, as well as special list of frames that will get dropped.
+The Linux devlink subsystem provides a flexible and easy to use subsystem for exposing a list of frames that can be trapped by the device, as well as a special list of frames that will be dropped.
 
 ## Devlink
-`devlink` is a device configuration utility, that consists of a list of sub-applications. Prestera driver utilizes only some of devlink's functionality.
+`devlink` is a device configuration utility, that consists of a list of sub-applications. The Prestera driver utilizes only some of devlink's functionality.
 
 ### Devlink dev
 Device-specific configuration and information:
@@ -9,17 +9,17 @@ Device-specific configuration and information:
 * List all registered devices in the devlink subsystem:
 `devlink dev show`
 
-* List all device's information (such as bus/id, driver that controls the device, versions, firmware version that is currently loaded):
+* List all the device information (such as bus/id, driver that controls the device, versions, firmware version that is currently loaded):
 `devlink dev info`
 
 ### Devlink port
 Port-specific configuration and information:
 
-* List all device's ports, that are registered in the devlink subsystem:
+* List all the device ports that are registered in the devlink subsystem:
 `devlink port show`
 
 ### Devlink trap
-Information about devlink traps and drops that are configured by the device
+Information about devlink traps and drops that are configured by the device:
 
 * List all traps that are registered within the system:
 `devlink trap show`
@@ -28,10 +28,10 @@ Information about devlink traps and drops that are configured by the device
 `devlink trap group show`
 
 ## Devlink traps registered by the Prestera driver
-Prestera driver registers a set of traps that show what frames device is capable of trapping to the CPU (trap action), as well as special set of frames that get dropped (drop action).
-The traps are assembled into different groups, which makes it easier to view per-group traps or per-groups statistics.
+The Prestera driver registers a set of traps that show what frames the device can trap to the CPU (trap action), as well as a special set of frames that are dropped (drop action).
+The traps are assembled into different groups, which makes it easier to view per-group traps, or per-groups statistics.
 
-Prestera driver registers the following groups (traps within these groups):
+The Prestera driver registers the following groups (traps within these groups):
 
 ### l2-drops
 Trap name	|	Descripton	|	Type	|	Action on init
@@ -118,8 +118,8 @@ Trap name	|	Descripton	|	Type	|	Action on init
 is_is	|	IS-IS frames	|	Control	|	Trap
 ip_bc_mac	|	IPV4 packets with broadcast destination address	|	Control	|	Trap
 router_mc	|	IPV4 packets with all router multicast (224.0.0.2) destination address	|	Control	|	Trap
-mac_to_me	|	Frame with destination MAC address being switchport's MAC address	|	Control	|	Trap
-ip_default_route	|	IPV4 packets with destination address being not address of switchport's interface, and there's no forwarding prefix	|	Control	|	Trap
+mac_to_me	|	Frame with destination MAC address that is the switchport MAC address	|	Control	|	Trap
+ip_default_route	|	IPV4 packets with destination address that is not the address of the switchport interface, and there is no forwarding prefix	|	Control	|	Trap
 local_route	|	IPV4 packets with destination address being switchport's IP address	|	Control	|	Trap
 ssh	|	SSH packets	|	Control	|	Trap
 telnet	|	Telnet packets	|	Control	|	Trap
