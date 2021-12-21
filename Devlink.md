@@ -36,7 +36,7 @@ The Prestera driver registers the following groups (traps within these groups):
 ### l2-drops
 Trap name	|	Descripton	|	Type	|	Action on init
 --- | --- | --- | ---
-local_port	|	Frames that have been dropped, as the FDB decision on this packet would result it coming out of the received port	|	Drop	|	Drop
+local_port	|	Packets dropped due to FDB decision to bridge packet back to the incoming port/trunk	|	Drop	|	Drop
 invalid_sa	|	Frame with invalid source address	|	Drop	|	Drop
 
 ### l3-drops
