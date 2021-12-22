@@ -1,6 +1,5 @@
 This section includes the following:
 * [ACL Overview](#acl-overview)
-* [Linux Support](#linux-support)
 * [ACL Configuration](#acl-configuration)
 * [Supported Actions, Keys and Rules](#acl-actions-keys-rules)
 
