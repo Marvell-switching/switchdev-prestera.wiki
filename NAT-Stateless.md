@@ -1,6 +1,6 @@
 ## Stateless NAT
 
-Stateless (sometime so-called static) NAT provides a permanent mapping between a private IP address and a single public address.
+Stateless (also called static) NAT provides a permanent mapping between a private IP address and a single public address.
 
 To configure stateless Network Address Translation (NAT), use the `tc` iproute2 tool, with the `tc-nat` action. The action is used in combination with the `flower` filter rule and ingress qdisc to do static NAT entry offloading.
 This is the command format:
@@ -68,7 +68,7 @@ tc filter add dev sw1p2 protocol ip ingress \
    action nat egress 192.168.0.2 91.245.77.1
 ```
 
-**NOTE:** The configuration is slightly different from the usual Linux software configuration of stateless TC NAT, where NAT rules are applied on a public port only (such as, WAN port). For instance:
+**NOTE:** The configuration is slightly different from the usual Linux software configuration of stateless TC NAT, where NAT rules are applied on a public port only (such as a WAN port). For instance:
 
 ```
 # public network 
