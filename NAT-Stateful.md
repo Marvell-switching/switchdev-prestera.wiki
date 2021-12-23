@@ -1,24 +1,27 @@
 ## Stateful NAT
 
-Stateful (sometime so-called dynamic) NAT maps many private IP addresses to public address(es).
+Stateful (also called dynamic) NAT maps many private IP addresses to public address(es).
 
-The configuration of stateful NAT is done by using `tc` iproute2 tool and the `tc-ct` action. The action
-is used in combination with `flower` filter rule and ingress qdisc to do the dynamic NAT entry
-offloading. Main official user guide for stateful NAT is described in [tc-flower](https://man7.org/linux/man-pages/man8/tc-flower.8.html) and [tc-ct](https://man7.org/linux/man-pages/man8/tc-ct.8.html) man pages.
+To configure stateful NAT, use the `tc` iproute2 tool, and the `tc-ct` action. 
+For dynamic NAT entry offloading, combine the `tc-ct` action with the `flower` filter rule and ingress qdisc. 
+For more information on stateful NAT, see the [tc-flower](https://man7.org/linux/man-pages/man8/tc-flower.8.html) and [tc-ct](https://man7.org/linux/man-pages/man8/tc-ct.8.html) man pages.
 
 **NOTE:** The stateful NAT feature requires Linux kernel 5.8.9 and above.
 
 ### Configuration
 
-This example covers the basic use case (many to one, with one private Switchdev port) for stateful
-NAT configuration using TC connection tracking subsystem. Basic configuration setup looks like the
-following:
+This example covers the basic use case (many to one, with one private Switchdev port) of stateful
+NAT configuration using a TC connection tracking subsystem. 
+The following image shows the basic configuration setup:
 
 ![Basic NAT setup](images/nat/stateful-setup.png)
 
-**NOTE:** the same scenario also covers the case if you have only one private host.
+**NOTE:** the same scenario also covers the case of only one private host.
  
-Configuration of private host connected to the switch device (in this case on one private):
+### Examples
+The following examples show various configuration options.
+
+Configuration of a private host connected to the switch device (in this case on one private):
 
 ```
 # private host: IP/default gateway
@@ -41,13 +44,13 @@ ip addr add dev sw1p2 192.168.0.1/24
 ip addr add dev sw1p1 91.245.77.1/24
 ```
 
-Add default gateway on the switch to route packets via public interface.
+Adding a default gateway on the switch to route packets via public interface.
 
 ```
 ip route add default via 91.245.77.1
 ```
 
-Configure connection tracking on private port:
+Configuration of connection tracking on private port:
 
 ```
 tc qdisc add dev sw1p2 clsact
@@ -65,17 +68,17 @@ tc filter add dev sw1p1 ingress prio 5 proto ip flower \
   action ct nat pipe action pass
 ```
 
-**NOTE:** Since the NAT configuration is done by using regular ACL rules, it takes resources from regular ACL memory.
+**NOTE:** Since the NAT configuration uses regular ACL rules, it takes resources from regular ACL memory.
 
-**NOTE:** Egress CT flower filter match on public port should be the same as CT flower filter on private port. If CT rule exists on multiple private port, those flower matches should be reflected on egress public port.
+**NOTE:** Egress CT flower filter match on a public port should be the same as CT flower filter on a private port. If a CT rule exists on multiple private port, those flower matches should be reflected on egress public port.
 
 ### Private to Private flow
 
-To skip NAT for packets that are destinated for private subnet or hosts, addition HW offloaded rules (skip_sw flower option) need to be installed on private ports to do so. E.g., rule that matches private subnet with higher priority should be installed with action “do nothing” on each of the private port.
+To skip NAT for packets that are designated as a private subnet or as hosts, you need to install additional hardware offload rules (skip_sw flower option) on private ports. For example, a rule that matches a private subnet with a higher priority should be installed with the action “do nothing”, on each of the private ports.
 
 ```
 tc filter add dev sw1p2 protocol ip ingress \
   flower skip_sw ip_proto tcp dst_ip 192.168.0.1/24 action pass
 ```
 
-**NOTE:** last added rule will have higher priority, so the priority can be skipped in the rule (more details are in [ACL](ACL) document).
+**NOTE:** The last added rule has a higher priority, so the priority can be skipped in the rule. For more information, see [ACL](ACL).
