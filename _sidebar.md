@@ -31,7 +31,7 @@ Network Configurations
   - [Chain Templates Support](Chain-Support#chain-template-support)
 - Network Address Translation (NAT)
   - [NAT Overview](NAT-overview)
-  - [Static (Stateless) NAT](Static-(Stateless)-NAT)
-  - [Dynamic (Stateful) NAT](Dynamic-(Stateful)-NAT)
-- Debugging Tools and and Methods
-- Resources and Releases
+  - [Stateful NAT](NAT-Stateful)
+  - [Stateless NAT](NAT-Stateless) 
+- Debugging Tools and and Methods  
+- Resources and Releases  
