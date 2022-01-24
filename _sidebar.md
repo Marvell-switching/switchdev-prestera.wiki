@@ -1,11 +1,3 @@
-Build and Installation
-- Compilation
-- [Installation](installation)
-
-System Configurations
-- Kernel Install & Upgrade
-- [Firmware Upgrade](Firmware-Upgrade)
-
 Network Configurations
 - Switch Port
   - [Switch Port Configuration](switch-port-configuration)
