@@ -31,7 +31,7 @@ To create the clsact qdisc:
 tc qdisc add dev sw1p10 clsact
 ```
 
-**NOTE:** there are no functional differences between these two types.
+> **NOTE:** there are no functional differences between these two types.
 
 To list the existing qdiscs:
 ```
@@ -50,24 +50,24 @@ ACL rule configuration uses the following format:
 ```
 tc [ OPTIONS ] filter [ add|show|delete ] dev DEV [ ingress|root ] [ handle filter-id ] [ protocol PROTO ] [ { prio|pref } PRIORITY ] flower [ flower specific parameters ]
 ```
+
 Where:
 * `ingress`  is used for clsact qdisc.
 * `root`  is used for ingress qdisc.
 
 For more information on flower specific parameters, see the [tc-flower man page](https://man7.org/linux/man-pages/man8/tc-flower.8.html).
 
-**NOTE:** The driver does not support all parameters. See [Supported Actions, Keys and Rules](#acl-actions-keys-rules) for the full list of supported actions and keys.
+> **NOTE:** The driver does not support all parameters. See [Supported Actions, Keys and Rules](#acl-actions-keys-rules) for the full list of supported actions and keys.
 
 Once the qdisc is created, you can add flower rules which are bound to a specific qdisc/switchdev interface.
 For example, to create a flower rule which drops an IP packet with source address `192.168.1.1`, use the following command:
-
 ```
 tc filter add dev sw1p1 ingress protocol ip pref 10 flower skip_sw src_ip 192.168.1.1 action drop
 ```
 
 This adds a rule with priority (`pref`) 10, matching and dropping every IP packet with the source address `192.168.1.1`.
 
-**NOTE:** the parameter `skip_sw` instructs the TC to skip the insertion of the rule to the kernel's datapath. If this keyword is omitted, the rule is inserted in both the kernel and hardware.
+> **NOTE:** the parameter `skip_sw` instructs the TC to skip the insertion of the rule to the kernel's datapath. If this keyword is omitted, the rule is inserted in both the kernel and hardware.
 
 To add the rule to kernel, e.g. filter CPU traffic, use the `skip_hw` key instead.
 
@@ -79,14 +79,17 @@ To add a pass rule with a different source IP address:
 ```
 tc filter add dev sw1p1 ingress protocol ip pref 20 flower skip_sw src_ip 192.168.1.2 action pass
 ```
+
 To trap to a CPU rule:
 ```
 tc filter add dev sw1p1 ingress protocol ip pref 30 flower skip_sw src_ip 192.168.1.3 action trap
 ```
+
 To show qdiscs filter rules:
 ```
 tc filter show dev sw1p1 ingress
 ```
+
 To observe statistics related to packets, bytes transmitted, or last time used, which are maintained on a per rule basis, add the `-s` flag:
 ```
 tc -s filter show dev sw1p1 ingress
@@ -105,7 +108,7 @@ tc filter add dev sw1p1 ingress preference 43 protocol ip flower skip_sw ip_prot
 tc filter add dev sw1p1 ingress protocol all flower skip_sw action drop
 ```
 
-**NOTE:** some TC command keys support different naming (alias) for some attributes. For example, `pref` Key can be used as `prio`.
+> **NOTE:** some TC command keys support different naming (alias) for some attributes. For example, `pref` Key can be used as `prio`.
 
 ### Delete ACL Rules
 
@@ -122,7 +125,7 @@ For example, to delete rule with priority 1 and handle 0x2:
 tc filter del dev sw1p1 root prio 1 handle 0x2 flower
 ```
 
-**NOTE:** Use `tc filter show dev sw1p1 root` command to determine which handle to use.
+> **NOTE:** Use `tc filter show dev sw1p1 root` command to determine which handle to use.
 
 To delete all rules from a specific qdisc, use the following command:
 ```
