@@ -15,7 +15,7 @@ To offload Linux ACL configuration to netdevs, which represent Marvell switch po
 
 ### Add ACL Rules
 
-Before configuring match rules on switch ports, you must first create the queuing disciplines (qdiscs) to which the flower classifier is attached. In order to prepare for the addition of flower rules, either add the `ingress` qdisc, or `clsact` qdisc to the port, using the following TC command:
+Before configuring match rules on switch ports, you must first create the queuing disciplines (qdiscs) to which the flower classifier is attached. In order to prepare for the addition of flower rules, either add the `ingress` qdisc, or `clsact` qdisc to the port, using the following `tc` command:
 ```
 tc qdisc add dev DEV-NAME {ingress|clsact}
 ```
@@ -67,11 +67,11 @@ tc filter add dev sw1p1 ingress protocol ip pref 10 flower skip_sw src_ip 192.16
 
 This adds a rule with priority (`pref`) 10, matching and dropping every IP packet with the source address `192.168.1.1`.
 
-> **NOTE:** the parameter `skip_sw` instructs the TC to skip the insertion of the rule to the kernel's datapath. If this keyword is omitted, the rule is inserted in both the kernel and hardware.
+> **NOTE:** the parameter `skip_sw` instructs the `tc` to skip the insertion of the rule to the kernel's datapath. If this keyword is omitted, the rule is inserted in both the kernel and hardware.
 
 To add the rule to kernel, e.g. filter CPU traffic, use the `skip_hw` key instead.
 
-TC rules (filters) are put by order of priority (`pref`). If the priority is omitted, the TC will generate priority automatically based on flower rule/actions provided by user. For rules with the same priority, but different match/action value, the rule is added to the end of all rules with this priority. The rule with lowest `pref` number (high priority) is executed first.
+`tc` rules (filters) are put by order of priority (`pref`). If the priority is omitted, the `tc` will generate priority automatically based on flower rule/actions provided by user. For rules with the same priority, but different match/action value, the rule is added to the end of all rules with this priority. The rule with lowest `pref` number (high priority) is executed first.
 
 Similar commands can be used to pass the packet or trap the packet to CPU. For example:
 
@@ -95,7 +95,7 @@ To observe statistics related to packets, bytes transmitted, or last time used, 
 tc -s filter show dev sw1p1 ingress
 ```
 
-See [Supported Actions, Keys and Rules](#acl-actions-keys-rules) for the full list of supported rules. Following are several examples showing how to use TC with other supported ACL keys (tc flower match):
+See [Supported Actions, Keys and Rules](#acl-actions-keys-rules) for the full list of supported rules. Following are several examples showing how to use `tc` with other supported ACL keys (tc flower match):
 ```
 tc filter add dev sw1p1 ingress pref 25 protocol 0x8FF flower skip_sw action pass
 
@@ -108,11 +108,11 @@ tc filter add dev sw1p1 ingress preference 43 protocol ip flower skip_sw ip_prot
 tc filter add dev sw1p1 ingress protocol all flower skip_sw action drop
 ```
 
-> **NOTE:** some TC command keys support different naming (alias) for some attributes. For example, `pref` Key can be used as `prio`.
+> **NOTE:** some `tc` command keys support different naming (alias) for some attributes. For example, `pref` Key can be used as `prio`.
 
 ### Delete ACL Rules
 
-A TC flower rule (ACL rule) is deleted based on delete criteria provided by user.
+A `tc` flower rule (ACL rule) is deleted based on delete criteria provided by user.
 For example, to delete all rules with a given priority, use the following command:
 ```
 tc filter del dev sw1p1 root prio 1
