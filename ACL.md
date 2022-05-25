@@ -145,6 +145,20 @@ If an ACL is not going to be used anymore on the switchdev interface, use the fo
 tc qdisc del dev sw1p1 parent ffff:
 ```
 
+### Hardware statistics
+
+According to [tc-actions](https://man7.org/linux/man-pages/man8/tc-actions.8.html) man page, tc rule `action` can support different type of hardware counters: `immediate` or `delayed` (see man for more details). Only `delayed` hardware counters are supported by Prestera driver. Also, the hardware counters can be `disabled` to save hardware counter resources during `tc` rule creation. If no hardware statistic type is provided implicitly by user, `delayed` hardware counter is allocated and used by the rule.
+
+Create an ACL rule with `delayed` hardware statistics:
+```
+tc filter add dev sw1p1 {ingress|egress} proto ip flower src_ip 1.1.1.0/2 action drop hw_stats delayed
+```
+
+If no hardware counter is available for the rule, the command produces `EINVAL` error while it might still be possible to create the same rule with `disabled` statistics:
+```
+tc filter add dev sw1p1 {ingress|egress} proto ip flower src_ip 1.1.1.0/2 action drop hw_stats disabled
+```
+
 ## <a id="acl-actions-keys-rules"></a>Supported Actions and Match Keys
 
 ### Supported Actions
