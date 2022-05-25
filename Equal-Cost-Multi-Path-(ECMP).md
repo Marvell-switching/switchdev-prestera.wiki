@@ -16,3 +16,6 @@ Setting `net.ipv4.conf.default.ignore_routes_with_linkdown=1` in the **sysctl** 
 ## Multi-path Hash Policy  
 Setting **sysctl** to `net.ipv4.fib_multipath_hash_policy` controls which hash policy to use for multipath routes.  
 This setting is ignored by the Switchdev driver. L4 (5 tuple) hash is always used. 
+
+## See also
+* About routing: Static-Route.md
