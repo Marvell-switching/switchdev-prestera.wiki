@@ -21,17 +21,17 @@ tc qdisc add dev DEV-NAME {ingress|clsact}
 ```
 Where `DEV-NAME` is the switchdev interface name, e.g.: `sw1p1`.
 
-To create ingress queuing disciplines (qdiscs):
+To create `ingress` queuing disciplines (qdiscs):
 ```
 tc qdisc add dev sw1p1 ingress
 ```
 
-To create the clsact qdisc:
+To create the `clsact` qdisc:
 ```
 tc qdisc add dev sw1p10 clsact
 ```
 
-> **NOTE:** there are no functional differences between these two types.
+> **NOTE:** `ingress` qdisc supports adding rules on `ingress` only while `clsact` qdisc allows adding both `ingress` and `egress` ones.
 
 To list the existing qdiscs:
 ```
@@ -44,15 +44,16 @@ qdisc ingress ffff: dev sw1p1 parent ffff:fff1 -------------
 qdisc clsact ffff: dev sw1p10 parent ffff:fff1
 ```
 
-The rest of the examples in this document uses clsact qdisc and generic commands for ACL rule configuration.
+The rest of the examples in this document uses `clsact` qdisc and generic commands for ACL rule configuration.
 
 ACL rule configuration uses the following format:
 ```
-tc [ OPTIONS ] filter [ add|show|delete ] dev DEV [ ingress|root ] [ handle filter-id ] [ protocol PROTO ] [ { prio|pref } PRIORITY ] flower [ flower specific parameters ]
+tc [ OPTIONS ] filter [ add|show|delete ] dev DEV [ ingress|egress|root ] [ handle filter-id ] [ protocol PROTO ] [ { prio|pref } PRIORITY ] flower [ flower specific parameters ]
 ```
 
 Where:
-* `ingress`  is used for clsact qdisc.
+* `ingress`  is used for clsact qdisc for ingress rules.
+* `egress`  is used for clsact qdisc for egress rules.
 * `root`  is used for ingress qdisc.
 
 For more information on flower specific parameters, see the [tc-flower man page](https://man7.org/linux/man-pages/man8/tc-flower.8.html).
@@ -73,6 +74,11 @@ To add the rule to kernel, e.g. filter CPU traffic, use the `skip_hw` key instea
 
 `tc` rules (filters) are put by order of priority (`pref`). If the priority is omitted, the `tc` will generate priority automatically based on flower rule/actions provided by user. For rules with the same priority, but different match/action value, the rule is added to the end of all rules with this priority. The rule with lowest `pref` number (high priority) is executed first.
 
+To create flower rule which drops egress IP packets with source address `192.168.1.2`, the following command should be performed by user:
+```
+tc filter add dev sw1p1 egress protocol ip pref 10 flower skip_sw src_ip 192.168.1.2 action drop
+```
+
 Similar commands can be used to pass the packet or trap the packet to CPU. For example:
 
 To add a pass rule with a different source IP address:
@@ -84,6 +90,8 @@ To trap to a CPU rule:
 ```
 tc filter add dev sw1p1 ingress protocol ip pref 30 flower skip_sw src_ip 192.168.1.3 action trap
 ```
+
+> **NOTE:** note that `trap` action is supported only for `ingress` rules.
 
 To show qdiscs filter rules:
 ```
@@ -145,7 +153,7 @@ tc qdisc del dev sw1p1 parent ffff:
 * shot (same as drop)
 * pass
 * ok (same as pass)
-* trap
+* trap (only for `ingress` rules)
 * goto
 * police
 * nh
@@ -166,3 +174,5 @@ tc qdisc del dev sw1p1 parent ffff:
 * vlan_ethtype { ipv4 | HEX }
 * type MASKED_TYPE (ip_proto icmp)
 * code MASKED_CODE (ip_proto icmp)
+
+**IMPORTANT:** Due to `iproute2` `tc` issue, the `vlan_ethtype` cannot be configured with icmp type/code matches. Only `protocol ip` is allowed to configure ICMP type/code matches.

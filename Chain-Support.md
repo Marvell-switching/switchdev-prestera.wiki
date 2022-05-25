@@ -4,21 +4,21 @@ By default, when `tc` filter (rule) is added and the `chain` parameter is omitte
 
 To insert a filter into a specific chain, the `chain` parameter of `tc filter` command should be used:
 ```
-tc filter add dev <DEV> ingress chain <CHAIN-INDEX> flower [MATCH(s)] action <ACTION>
+tc filter add dev <DEV> {ingress | egress} chain <CHAIN-INDEX> flower [MATCH(es)] action <ACTION>
 ```
 
-Where, `CHAIN-INDEX` is 0, 1, or 2.
+Where, `CHAIN-INDEX` can be 0, 1 or 2 for `ingress` and only `CHAIN-INDEX` 0 is supported for `egress`.
 
 A chain, if not created by the user, is created implicitly when a filter is added. Similarly, after the last filter is removed from the chain, it is destroyed. 
 To explicitly create and destroy chains, use the following commands:
 ```
-tc chain add dev <DEV> ingress chain <CHAIN-INDEX>
-tc chain del dev <DEV> ingress chain <CHAIN-INDEX>
+tc chain add dev <DEV> {ingress | egress} chain <CHAIN-INDEX>
+tc chain del dev <DEV> {ingress | egress} chain <CHAIN-INDEX>
 ```
 
 To show a list of `tc` chains, use the following command:
 ```
-tc chain show dev <DEV> ingress
+tc chain show dev <DEV> {ingress | egress}
 ```
 
 Example. Create/show/destroy:
@@ -31,7 +31,8 @@ tc chain del dev sw1p1 ingress chain 1
 ### <a id="chain-support-limitations"></a> Assumptions and limitations
 
 * Only `flower` filter supports chaining.
-* Up to three chains are supported (chain index: 0, 1, 2).
+* Up to 3 chains are supported (chain index 0, 1, and 2) on `ingress`, and only 1 chain (chain index 0) on `egress`.
+* `goto` action is supported only on `ingress`.
 * Only forward `goto` chaining is supported. Setting a backward `goto` chain raises an error.
 * Setting a `goto` action on an unsupported chain sets the rule to be processed without modification, and no action is applied to packet-matching the rule (e.g., the packet will be processed by next pipeline engines). No error is raised by the `tc` tool.
 * `goto` does not support multiple actions.
@@ -44,7 +45,7 @@ To overcome this problem and use TCAM memory more efficiently, use the `tc` chai
 Chain templates enable you to specify the shape that filters on this chain are going to have. The Driver can use the this information to configure the hardware optimally to support the requested matching keys.
 To configure templates in the chain, you must explicitly create a chain with a template. The configuration looks like this:
 ```
-tc chain add dev <DEV> ingress chain <CHAIN-INDEX> flower <MATCH-TEMPLATE>
+tc chain add dev <DEV> {ingress | egress}  chain <CHAIN-INDEX> flower <MATCH-TEMPLATE>
 ```
 
 Where, MATCH-TEMPLATE is the match list in this chain. The format is same as specifying matches when adding the filters. Action is not required for this operation.
