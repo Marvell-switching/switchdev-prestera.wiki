@@ -1,48 +1,5 @@
-This section describes how to police static and dynamic trapped packets to to the CPU port. This feature is an extension of ACL rules. See [ACL Configuration](ACL-Configuration) for more information on how to configure ACL rules.
-# Static Traps
+This section describes how to police dynamically trapped packets and data path traffic. This feature is an extension of ACL rules. For more information on how to configure ACL rules see [ACL Configuration](ACL-Configuration). For information about default packet traps see [Dynamic SCT](Dynamic_SCT).
 
-The rate limiting (packets per second) and Traffic Class queue (TC) features of static traps are configured by the firmware during Switchdev initialization, and are not configurable. However, as part of Switchdev initialization, you can disable policing of static traps completely, or specify a profile that is configurable. A profile is a list of static traps, their rate limit and TC to be initialized during Switchdev initialization. The following table defines the default profile for configuration.
-
-**Default Configurable Profile**
-
-|Traffic Type | TC (queue) | Rate (pps) |
-| ----------- | --------- | ----------|
-|BGP (routing protocol) | 7 | 1000 |
-|All-Routers MC (used by BGP) | 7 | 100  |
-|STP BPDU | 7 | 200  |
-|LACP | 7 | 200  |
-|VRRP | 7 | 200  |
-|LLDP | 6 | 200  |
-|SSH | 5 | 1000  |
-|Telnet | 5 | 200  |
-|DHCP BC | 4 | 100  |
-|ICMP | 4 | 100  |
-|ARP reply to me | 4 | 300  |
-|ARP BC | 4 | 100  |
-|IP to My address | 2 | 10000 |
-
-# Policing of Static Traps
-
-Static packet traps are configured upon Switchdev driver initialization. The list of packet traps, their rate limit and TC is defined in the **Default Configurable Profile** table above.
-
-You can disable the entire static profile, or select the desired profile during Switchdev driver initialization. To select or disable a static trap profile, use the Switchdev kernel module parameter, provided for  the `prestera` driver.
-```
-modprobe prestera trap_policer_profile=<PROFILE>
-```
-where `<PROFILE>` is the number value:
-* 0 – disable
-* 1 – enable first profile. In this case, enable the profile specified in the table above. Only one profile is supported.
-
-**NOTE:** Applying the changes requires a system restart.
-
-If an incorrect number is provided, the Switchdev driver fails to start, and prints an error message in the kernel log.
-
-On System V systems, the configuration is typically done via initialization scripts located in the `/etc/init.d` folder.
-
-To get the current profile number, which was loaded by the switched driver (e.g. read the Switchdev driver parameter value). Run the following command:
-```
-cat /sys/module/prestera/parameters/trap_policer_profile
-```
 # Policing of Dynamic Traps
 You can configure the device to trap certain packets to the CPU port (Switchdev port). This is done by the `tc` tool using the `trap` flower action. The default rate limit and TC of the trap is determined by the static profile which equals 4000 pps per TC. By default, the TC assigned to the trap is 3.
 
