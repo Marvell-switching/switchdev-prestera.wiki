@@ -26,3 +26,4 @@ Network Configurations
   - [Stateless NAT](NAT-Stateless) 
 - Debugging Tools and and Methods  
 - Resources and Releases  
+- [Marvell® Switchdev Slim (Single-CPU) mode guide](Marvell®-Switchdev-Slim-(Single-CPU)-mode-guide)
