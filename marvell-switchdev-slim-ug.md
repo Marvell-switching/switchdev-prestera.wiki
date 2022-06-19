@@ -1,47 +1,45 @@
-# Marvell® Switchdev Slim (Single CPU) mode guide
-## Switchdev Slim mode guide
+# Marvell® Switchdev Slim (Single CPU) Mode Guide
 ### User Guide
 
 Revision 1.0
 
 # Document Purpose
 
-Describes how to start up using the Switchdev Slim (Single CPU) mode from the software point of view for the AlleyCat 5X SOC/Switching ASIC
+Describes how to start up using the Switchdev Slim (Single CPU) mode from the software point of view for the AlleyCat5X SoC/Switching ASIC
+for the DENT NOS.
 
-# 1	Switchdev Slim mode getting started
-## 1.1	DENT getting started
-### 1.1.1	Preparing the Linux build host
+# Switchdev Slim mode getting started
+## Getting started
+### Preparing the Linux build host
 DENT requires a Linux based host which can run docker in order to build.
-As DENT is a Debian-based Linux distribution, we recommend using Ubuntu or Debian as the build host.
+DENT is a Debian-based Linux distribution.
+This document provides instructions on building DENT using Ubuntu or Debian as the build host.
 
-For Debian/Ubuntu run:
 ```
 sudo apt-get update -y
 sudo apt-get install build-essential git libtool pkg-config intltool-debian flex bison unzip python 
 ```
-Follow the Docker installation instructions here:
+Follow the Docker package installation instructions here:
 https://docs.docker.com/engine/install/ubuntu/
 
-### 1.1.2	Getting the files
+### Getting the files
 To get the files, enter the following commands: 
 
 ```
 mkdir slim && cd slim
-
 git clone https://github.com/Marvell-switching/dentOS
-
 cd dentOS
-
 git checkout slim
 ```
-### 1.1.3	Updating the files (needed if taken from dentproject instead of Marvell-switching)
-In case the files were taken from dentproject instead lf Marvell-switching github repository,
+### Updating the files (needed if taken from "dentproject" repository instead of Marvell-switching)
+In case the files were taken from "dentproject" instead lf Marvell-switching github repository,
 the files needs to be updated as follows:
 
 ```
 cd tools
 ```
-Create the file flat-image-tree.conf in tools/ with the following content (We recommend using Common Linux Editors such as vi, vim, nano, emacs or gedit ):
+Create the file flat-image-tree.conf in tools/ with the following content (for best results use common Linux Editors such as vi, vim, nano, emacs or gedit ):
+```
 <<<<<<<<<<< Start File Content >>>>>>>>>>>>>>>>>>
 
 kernel_powerpc_load=<0x0>  
@@ -60,9 +58,11 @@ dtb_arm64_load=<0x2>,<0x01000000>
 dtb_arm64_entry=<0x2>,<0x01000000>  
 
 <<<<<<<<<<< End File Content >>>>>>>>>>>>>>>>>>
+```
 
-builds/any/rootfs/stretch/common/arm64-base-packages.yml:
-Add sw-agentd to the file content
+The string "sw-agentd" needs to be added to the file `builds/any/rootfs/stretch/common/arm64-base-packages.yml`
+
+The next step is to clone the SW agent-d from github and copy it to the destination folder:
 
 ```
 cd ../..
@@ -74,23 +74,32 @@ cp ../dentOS/sm/dent-artifacts/REPO/stretch/packages/binary-arm64/sw-agentd_3.2.
 
 cd ../..
 ```
-### 1.1.4	Defining a new platform (board)
-Defining a new board requires modification of several files, in a sub-directory of the platforms subdirectory:
+### Defining a new platform (board)
+Defining a new board requires modification of several files, in a sub-folder of the platforms sub-folder:
 
-An Example for Marvell AlleyCat 5X DB board is available here:
+An example for Marvell AlleyCat5X DB is available here:
 
 https://github.com/Marvell-switching/dentOS/tree/slim/packages/platforms/marvell/arm64/ac5x-db
 
-All mentioned files are subdirectories of slim/dentOS .
+All mentioned files are sub-folders of slim/dentOS.
 
-Selecting platform name:
+We recommend taking the above example, copying it under a new folder name, and modifying it according to the following instructions.
 
-This issue might seem trivial but the DENT platform name must match exactly the ONIE platform name. Also the platform name referred from __init__.py must match it.
-Platform naming convention is also important and goes like arch-vendor-board-revision, for example:
+The following modifications need to be done on the new folder copied from the above reference platform (ac5x-db) :
+
+#### Selecting platform name:
+
+The DENT platform name must be identical to the ONIE platform name. Also the platform name referred from __init__.py must match it.
+The platform naming convention is also important and follows the format: `arch-vendor-board-revision`,  
+for example:  
 arm64-marvell-ac5x-db-r0
 
-Names must match the ONIE platform name, and match all across directories and file content, don't mix underscores (_) and dashes (-) , file content especially refers to:
+Names must match the ONIE platform name, and be uniform across all folders naming and file content.
+Care must be taken not to mix underscores (_) and dashes (-) .
+
+File content refers to the content of the following files:
  
+```
 modules/PKG.yml
 modules/builds/Makefile
 platform-config/r0/PKG.yml
@@ -99,26 +108,29 @@ platform-config/r0/src/lib/$PLATFORM.yml
 onlp/PKG.yml
 onlp/builds/onlpdump/Makefile
 onlp/builds/lib/Makefile
+```
 
-Modify setup.env and Append the platform name to ONLPM_OPTION_PLATFORM_ALLOWLIST="\
+#### Adding platform name to the setup file
+Append the platform name to `ONLPM_OPTION_PLATFORM_ALLOWLIST="\` in the file setup.env
 
-packages/base/any/kernels/5.10-lts/patches/series.arm64
+#### Adding the platform patch filenames
 Append the name of the patch filenames required for the platform based drivers (e.g. CPLD, SFPs, PSU, thermal, etc.)
+to `packages/base/any/kernels/5.10-lts/patches/series.arm64`
 
-platform-config/r0/src/python/$PLATFORM/__init__.py (PLATFORM) :
+The following fields in the file `platform-config/r0/src/python/$PLATFORM/__init__.py (PLATFORM)` should be assigned new, appropriate values:
 
-Modify the following:
-Python Class name – per new board  
-MANUFACTURER – manufacturer name  
-PRIVATE_ENTERPRISE_NUMBER (Taken from here: https://www.iana.org/assignments/enterprise-numbers/enterprise-numbers )  
-PLATFORM – platform name  
-MODEL – switch model name  
-SYS_OBJECT_ID - PRIVATE_ENTERPRISE_NUMBER.5.1  
+* Python Class name – per new board  
+* MANUFACTURER – manufacturer name  
+* PRIVATE_ENTERPRISE_NUMBER (Taken from here: https://www.iana.org/assignments/enterprise-numbers/enterprise-numbers )  
+* PLATFORM – platform name  
+* MODEL – switch model name  
+* SYS_OBJECT_ID - PRIVATE_ENTERPRISE_NUMBER.5.1  
 
-dentOS/packages/platforms/$VENDOR/$ARCH/$BOARD/platform-config/$REVISION/src/lib/$platform.yml :
+#### Customization of the platform configuration file
+Customize `dentOS/packages/platforms/$VENDOR/$ARCH/$BOARD/platform-config/$REVISION/src/lib/$platform.yml` :
 
-Need to customize the boldface parts – platform name and device tree binary name…
-Optionally, if the u-boot SPI environment location was changed, also need to modify the environment section below
+The boldface parts need to be customized – platform name and device tree binary name…
+If the u-boot SPI environment location was changed, also need to modify the environment section below
 
 <pre>
 platform name:  
@@ -175,7 +187,7 @@ platform name:
 
 Add the dtb name to the end of packages/base/any/kernels/5.10-lts/configs/arm64-all/Makefile
 
-### 1.1.5	Building DENT
+### Building DENT
 Once all files are updated, DENT can be built from source:
 
 ```
@@ -185,9 +197,9 @@ apt-cacher-ng
 make rebuild  
 make arm64  
 ```
-### 1.1.6	Rebuilding DENT
-In order to quickly force DENT platform and kernel rebuild without full directory erase, clone and file download,
-the following commands can be used:
+### Rebuilding DENT
+Normally, rebuilding DENT from scratch requires full folder erase, clone and file download.
+In order to quickly force DENT platform and kernel rebuild without the above long process,
 
 Run the following commands before executing the “Building DENT” procedure above:  
 ```
