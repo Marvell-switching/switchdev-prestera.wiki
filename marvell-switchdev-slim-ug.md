@@ -6,7 +6,7 @@ Revision 1.0
 
 # Document Purpose
 
-Describes how to start up using the Switchdev Slim (Single CPU) mode from the software point of view for the AC5X SOC/Switching ASIC
+Describes how to start up using the Switchdev Slim (Single CPU) mode from the software point of view for the AlleyCat 5X SOC/Switching ASIC
 
 # 1	Switchdev Slim mode getting started
 ## 1.1	DENT getting started
@@ -14,14 +14,18 @@ Describes how to start up using the Switchdev Slim (Single CPU) mode from the so
 DENT requires a Linux based host which can run docker in order to build.
 As DENT is a Debian-based Linux distribution, we recommend using Ubuntu or Debian as the build host.
 
-For Debian/Ubuntu please run:
+For Debian/Ubuntu run:
+```
 sudo apt-get update -y
 sudo apt-get install build-essential git libtool pkg-config intltool-debian flex bison unzip python 
-
+```
 Follow the Docker installation instructions here:
 https://docs.docker.com/engine/install/ubuntu/
 
 ### 1.1.2	Getting the files
+To get the files, enter the following commands: 
+
+```
 mkdir slim && cd slim
 
 git clone https://github.com/Marvell-switching/dentOS
@@ -29,9 +33,14 @@ git clone https://github.com/Marvell-switching/dentOS
 cd dentOS
 
 git checkout slim
-
+```
 ### 1.1.3	Updating the files (needed if taken from dentproject instead of Marvell-switching)
+In case the files were taken from dentproject instead lf Marvell-switching github repository,
+the files needs to be updated as follows:
+
+```
 cd tools
+```
 Create the file flat-image-tree.conf in tools/ with the following content (We recommend using Common Linux Editors such as vi, vim, nano, emacs or gedit ):
 <<<<<<<<<<< Start File Content >>>>>>>>>>>>>>>>>>
 
@@ -55,7 +64,7 @@ dtb_arm64_entry=<0x2>,<0x01000000>
 builds/any/rootfs/stretch/common/arm64-base-packages.yml:
 Add sw-agentd to the file content
 
-
+```
 cd ../..
 git clone https://github.com/Marvell-switching/dent-artifacts
 cd dent-artifacts
@@ -64,9 +73,11 @@ git checkout slim
 cp ../dentOS/sm/dent-artifacts/REPO/stretch/packages/binary-arm64/sw-agentd_3.2.2_arm64.deb .
 
 cd ../..
-
+```
 ### 1.1.4	Defining a new platform (board)
-An Example for Marvell AC5X DB board is available here:
+Defining a new board requires modification of several files, in a sub-directory of the platforms subdirectory:
+
+An Example for Marvell AlleyCat 5X DB board is available here:
 
 https://github.com/Marvell-switching/dentOS/tree/slim/packages/platforms/marvell/arm64/ac5x-db
 
@@ -165,15 +176,21 @@ platform name:
 Add the dtb name to the end of packages/base/any/kernels/5.10-lts/configs/arm64-all/Makefile
 
 ### 1.1.5	Building DENT
+Once all files are updated, DENT can be built from source:
+
+```
 sudo docker/tools/onlbuilder -9  
 source setup.env  
 apt-cacher-ng  
 make rebuild  
 make arm64  
-
+```
 ### 1.1.6	Rebuilding DENT
-Run the following commands before executing the “Building DENT” procedure above:  
+In order to quickly force DENT platform and kernel rebuild without full directory erase, clone and file download,
+the following commands can be used:
 
+Run the following commands before executing the “Building DENT” procedure above:  
+```
 rm make/modules/modules.*  
 rm packages/.PKGs.cache.stretch  
 rm builds/.PKGs.cache.stretch  
@@ -185,7 +202,7 @@ rm -rf builds/arm64/rootfs/builds/stretch/
 sudo find REPO/stretch/packages/ packages/ -name *.deb -exec rm {} \;  
 sudo rm -rf REPO/stretch/extracts/ RELEASE/ builds/arm64/rootfs/builds/stretch/ packages/base/arm64/kernels/kernel-5.10-lts-arm64-all/builds/stretch  
 
-
+```
 
 
 
