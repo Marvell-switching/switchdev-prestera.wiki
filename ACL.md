@@ -31,7 +31,7 @@ To create the `clsact` qdisc:
 tc qdisc add dev sw1p10 clsact
 ```
 
-> **NOTE:** `ingress` qdisc supports adding rules on `ingress` only while `clsact` qdisc allows adding both `ingress` and `egress` ones.
+> **NOTE:** `ingress` qdisc supports adding rules on `ingress` only.  `clsact` qdisc support adding rules on both `ingress` and `egress` qdisks.
 
 To list the existing qdiscs:
 ```
@@ -74,7 +74,7 @@ To add the rule to kernel, e.g. filter CPU traffic, use the `skip_hw` key instea
 
 `tc` rules (filters) are put by order of priority (`pref`). If the priority is omitted, the `tc` will generate priority automatically based on flower rule/actions provided by user. For rules with the same priority, but different match/action value, the rule is added to the end of all rules with this priority. The rule with lowest `pref` number (high priority) is executed first.
 
-To create flower rule which drops egress IP packets with source address `192.168.1.2`, the following command should be performed by user:
+To create a flower rule which drops egress IP packets with source address `192.168.1.2`, enter the following command:
 ```
 tc filter add dev sw1p1 egress protocol ip pref 10 flower skip_sw src_ip 192.168.1.2 action drop
 ```
@@ -91,7 +91,7 @@ To trap to a CPU rule:
 tc filter add dev sw1p1 ingress protocol ip pref 30 flower skip_sw src_ip 192.168.1.3 action trap
 ```
 
-> **NOTE:** note that `trap` action is supported only for `ingress` rules.
+> **NOTE:** The `trap` action is supported only for `ingress` rules.
 
 To show qdiscs filter rules:
 ```
@@ -147,14 +147,15 @@ tc qdisc del dev sw1p1 parent ffff:
 
 ### Hardware statistics
 
-According to [tc-actions](https://man7.org/linux/man-pages/man8/tc-actions.8.html) man page, tc rule `action` can support different type of hardware counters: `immediate` or `delayed` (see man for more details). Only `delayed` hardware counters are supported by Prestera driver. Also, the hardware counters can be `disabled` to save hardware counter resources during `tc` rule creation. If no hardware statistic type is provided implicitly by user, `delayed` hardware counter is allocated and used by the rule.
+According to [tc-actions](https://man7.org/linux/man-pages/man8/tc-actions.8.html) man page, TC rule `action`  supports hardware counters of type: `immediate` or `delayed` (see man for more details). Prestera drivers support only `delayed` hardware counters. 
+In addition, hardware counters can be `disabled` to save hardware counter resources during `tc` rule creation. If no hardware statistic type is provided implicitly by user, `delayed` hardware counter is allocated and used by the rule.
 
 Create an ACL rule with `delayed` hardware statistics:
 ```
 tc filter add dev sw1p1 {ingress|egress} proto ip flower src_ip 1.1.1.0/2 action drop hw_stats delayed
 ```
 
-If no hardware counter is available for the rule, the command produces `EINVAL` error while it might still be possible to create the same rule with `disabled` statistics:
+If no hardware counter is available for the rule, the command produces `EINVAL` error, although it may still be possible to create the same rule with `disabled` statistics:
 ```
 tc filter add dev sw1p1 {ingress|egress} proto ip flower src_ip 1.1.1.0/2 action drop hw_stats disabled
 ```
