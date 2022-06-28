@@ -1,48 +1,5 @@
-This section describes how to police static and dynamic trapped packets to to the CPU port. This feature is an extension of ACL rules. See [ACL Configuration](ACL-Configuration) for more information on how to configure ACL rules.
-# Static Traps
+This section describes how to police dynamically trapped packets and data path traffic. This feature is an extension of ACL rules. For more information on how to configure ACL rules see [ACL Configuration](ACL-Configuration). For information about default packet traps see [Dynamic SCT](Dynamic_SCT).
 
-The rate limiting (packets per second) and Traffic Class queue (TC) features of static traps are configured by the firmware during Switchdev initialization, and are not configurable. However, as part of Switchdev initialization, you can disable policing of static traps completely, or specify a profile that is configurable. A profile is a list of static traps, their rate limit and TC to be initialized during Switchdev initialization. The following table defines the default profile for configuration.
-
-**Default Configurable Profile**
-
-|Traffic Type | TC (queue) | Rate (pps) |
-| ----------- | --------- | ----------|
-|BGP (routing protocol) | 7 | 1000 |
-|All-Routers MC (used by BGP) | 7 | 100  |
-|STP BPDU | 7 | 200  |
-|LACP | 7 | 200  |
-|VRRP | 7 | 200  |
-|LLDP | 6 | 200  |
-|SSH | 5 | 1000  |
-|Telnet | 5 | 200  |
-|DHCP BC | 4 | 100  |
-|ICMP | 4 | 100  |
-|ARP reply to me | 4 | 300  |
-|ARP BC | 4 | 100  |
-|IP to My address | 2 | 10000 |
-
-# Policing of Static Traps
-
-Static packet traps are configured upon Switchdev driver initialization. The list of packet traps, their rate limit and TC is defined in the **Default Configurable Profile** table above.
-
-You can disable the entire static profile, or select the desired profile during Switchdev driver initialization. To select or disable a static trap profile, use the Switchdev kernel module parameter, provided for  the `prestera` driver.
-```
-modprobe prestera trap_policer_profile=<PROFILE>
-```
-where `<PROFILE>` is the number value:
-* 0 – disable
-* 1 – enable first profile. In this case, enable the profile specified in the table above. Only one profile is supported.
-
-**NOTE:** Applying the changes requires a system restart.
-
-If an incorrect number is provided, the Switchdev driver fails to start, and prints an error message in the kernel log.
-
-On System V systems, the configuration is typically done via initialization scripts located in the `/etc/init.d` folder.
-
-To get the current profile number, which was loaded by the switched driver (e.g. read the Switchdev driver parameter value). Run the following command:
-```
-cat /sys/module/prestera/parameters/trap_policer_profile
-```
 # Policing of Dynamic Traps
 You can configure the device to trap certain packets to the CPU port (Switchdev port). This is done by the `tc` tool using the `trap` flower action. The default rate limit and TC of the trap is determined by the static profile which equals 4000 pps per TC. By default, the TC assigned to the trap is 3.
 
@@ -147,6 +104,12 @@ You can set the maximum policing rate to the same rate as for dynamic rules, but
 
 **NOTE:** SCT limitation for data path policing is not supported.
 
+Traffic policing can be applied for both ingress and egress data path traffic:
+```
+tc filter add dev sw1p26 ingress .. action police rate 100mbps burst 64000
+tc filter add dev sw1p26 egress .. action police rate 100mbps burst 64000
+```
+
 ## Assigning A Policer to Multiple Ports
 
 As with dynamic traps, a shared block can be used to police data path traffic for multiple ports. In this case the expected rate is divided among all ports.
@@ -154,7 +117,13 @@ As with dynamic traps, a shared block can be used to police data path traffic fo
 tc qdisc add dev sw1p1 ingress_block 1 clsact
 tc qdisc add dev sw1p2 ingress_block 1 clsact
 tc filter add block 1 ingress flower skip_sw src_mac 00:B5:4D:B1:32:24 action police rate 1mibps burst 6000 conform-exceed drop
+
+
+tc qdisc add dev sw1p3 egress_block 2 clsact
+tc qdisc add dev sw1p4 egress_block 2 clsact
+tc filter add block 2 egress flower skip_sw src_mac 00:B5:4D:B1:32:24 action police rate 1mibps burst 6000 conform-exceed drop
 ```
+
 # Debugging CPU Code Counters
 
 For development, or debugging purposes, it is important to be able to see the number of incoming packets coming per CPU packet code. This enables you to track and refine the static profile setting. This feature should not be released to production.

@@ -15,23 +15,23 @@ To offload Linux ACL configuration to netdevs, which represent Marvell switch po
 
 ### Add ACL Rules
 
-Before configuring match rules on switch ports, you must first create the queuing disciplines (qdiscs) to which the flower classifier is attached. In order to prepare for the addition of flower rules, either add the `ingress` qdisc, or `clsact` qdisc to the port, using the following TC command:
+Before configuring match rules on switch ports, you must first create the queuing disciplines (qdiscs) to which the flower classifier is attached. In order to prepare for the addition of flower rules, either add the `ingress` qdisc, or `clsact` qdisc to the port, using the following `tc` command:
 ```
 tc qdisc add dev DEV-NAME {ingress|clsact}
 ```
 Where `DEV-NAME` is the switchdev interface name, e.g.: `sw1p1`.
 
-To create ingress queuing disciplines (qdiscs):
+To create `ingress` queuing disciplines (qdiscs):
 ```
 tc qdisc add dev sw1p1 ingress
 ```
 
-To create the clsact qdisc:
+To create the `clsact` qdisc:
 ```
 tc qdisc add dev sw1p10 clsact
 ```
 
-**NOTE:** there are no functional differences between these two types.
+> **NOTE:** `ingress` qdisc supports adding rules on `ingress` only.  `clsact` qdisc support adding rules on both `ingress` and `egress` qdisks.
 
 To list the existing qdiscs:
 ```
@@ -44,34 +44,40 @@ qdisc ingress ffff: dev sw1p1 parent ffff:fff1 -------------
 qdisc clsact ffff: dev sw1p10 parent ffff:fff1
 ```
 
-The rest of the examples in this document uses clsact qdisc and generic commands for ACL rule configuration.
+The rest of the examples in this document uses `clsact` qdisc and generic commands for ACL rule configuration.
 
 ACL rule configuration uses the following format:
 ```
-tc [ OPTIONS ] filter [ add|show|delete ] dev DEV [ ingress|root ] [ handle filter-id ] [ protocol PROTO ] [ { prio|pref } PRIORITY ] flower [ flower specific parameters ]
+tc [ OPTIONS ] filter [ add|show|delete ] dev DEV [ ingress|egress|root ] [ handle filter-id ] [ protocol PROTO ] [ { prio|pref } PRIORITY ] flower [ flower specific parameters ]
 ```
+
 Where:
-* `ingress`  is used for clsact qdisc.
+* `ingress`  is used for clsact qdisc for ingress rules.
+* `egress`  is used for clsact qdisc for egress rules.
 * `root`  is used for ingress qdisc.
 
 For more information on flower specific parameters, see the [tc-flower man page](https://man7.org/linux/man-pages/man8/tc-flower.8.html).
 
-**NOTE:** The driver does not support all parameters. See [Supported Actions, Keys and Rules](#acl-actions-keys-rules) for the full list of supported actions and keys.
+> **NOTE:** The driver does not support all parameters. See [Supported Actions, Keys and Rules](#acl-actions-keys-rules) for the full list of supported actions and keys.
 
 Once the qdisc is created, you can add flower rules which are bound to a specific qdisc/switchdev interface.
 For example, to create a flower rule which drops an IP packet with source address `192.168.1.1`, use the following command:
-
 ```
 tc filter add dev sw1p1 ingress protocol ip pref 10 flower skip_sw src_ip 192.168.1.1 action drop
 ```
 
 This adds a rule with priority (`pref`) 10, matching and dropping every IP packet with the source address `192.168.1.1`.
 
-**NOTE:** the parameter `skip_sw` instructs the TC to skip the insertion of the rule to the kernel's datapath. If this keyword is omitted, the rule is inserted in both the kernel and hardware.
+> **NOTE:** the parameter `skip_sw` instructs the `tc` to skip the insertion of the rule to the kernel's datapath. If this keyword is omitted, the rule is inserted in both the kernel and hardware.
 
 To add the rule to kernel, e.g. filter CPU traffic, use the `skip_hw` key instead.
 
-TC rules (filters) are put by order of priority (`pref`). If the priority is omitted, the TC will generate priority automatically based on flower rule/actions provided by user. For rules with the same priority, but different match/action value, the rule is added to the end of all rules with this priority. The rule with lowest `pref` number (high priority) is executed first.
+`tc` rules (filters) are put by order of priority (`pref`). If the priority is omitted, the `tc` will generate priority automatically based on flower rule/actions provided by user. For rules with the same priority, but different match/action value, the rule is added to the end of all rules with this priority. The rule with lowest `pref` number (high priority) is executed first.
+
+To create a flower rule which drops egress IP packets with source address `192.168.1.2`, enter the following command:
+```
+tc filter add dev sw1p1 egress protocol ip pref 10 flower skip_sw src_ip 192.168.1.2 action drop
+```
 
 Similar commands can be used to pass the packet or trap the packet to CPU. For example:
 
@@ -79,20 +85,25 @@ To add a pass rule with a different source IP address:
 ```
 tc filter add dev sw1p1 ingress protocol ip pref 20 flower skip_sw src_ip 192.168.1.2 action pass
 ```
+
 To trap to a CPU rule:
 ```
 tc filter add dev sw1p1 ingress protocol ip pref 30 flower skip_sw src_ip 192.168.1.3 action trap
 ```
+
+> **NOTE:** The `trap` action is supported only for `ingress` rules.
+
 To show qdiscs filter rules:
 ```
 tc filter show dev sw1p1 ingress
 ```
+
 To observe statistics related to packets, bytes transmitted, or last time used, which are maintained on a per rule basis, add the `-s` flag:
 ```
 tc -s filter show dev sw1p1 ingress
 ```
 
-See [Supported Actions, Keys and Rules](#acl-actions-keys-rules) for the full list of supported rules. Following are several examples showing how to use TC with other supported ACL keys (tc flower match):
+See [Supported Actions, Keys and Rules](#acl-actions-keys-rules) for the full list of supported rules. Following are several examples showing how to use `tc` with other supported ACL keys (tc flower match):
 ```
 tc filter add dev sw1p1 ingress pref 25 protocol 0x8FF flower skip_sw action pass
 
@@ -105,11 +116,11 @@ tc filter add dev sw1p1 ingress preference 43 protocol ip flower skip_sw ip_prot
 tc filter add dev sw1p1 ingress protocol all flower skip_sw action drop
 ```
 
-**NOTE:** some TC command keys support different naming (alias) for some attributes. For example, `pref` Key can be used as `prio`.
+> **NOTE:** some `tc` command keys support different naming (alias) for some attributes. For example, `pref` Key can be used as `prio`.
 
 ### Delete ACL Rules
 
-A TC flower rule (ACL rule) is deleted based on delete criteria provided by user.
+A `tc` flower rule (ACL rule) is deleted based on delete criteria provided by user.
 For example, to delete all rules with a given priority, use the following command:
 ```
 tc filter del dev sw1p1 root prio 1
@@ -122,7 +133,7 @@ For example, to delete rule with priority 1 and handle 0x2:
 tc filter del dev sw1p1 root prio 1 handle 0x2 flower
 ```
 
-**NOTE:** Use `tc filter show dev sw1p1 root` command to determine which handle to use.
+> **NOTE:** Use `tc filter show dev sw1p1 root` command to determine which handle to use.
 
 To delete all rules from a specific qdisc, use the following command:
 ```
@@ -134,6 +145,21 @@ If an ACL is not going to be used anymore on the switchdev interface, use the fo
 tc qdisc del dev sw1p1 parent ffff:
 ```
 
+### Hardware statistics
+
+According to [tc-actions](https://man7.org/linux/man-pages/man8/tc-actions.8.html) man page, TC rule `action`  supports hardware counters of type: `immediate` or `delayed` (see man for more details). Prestera drivers support only `delayed` hardware counters. 
+In addition, hardware counters can be `disabled` to save hardware counter resources during `tc` rule creation. If no hardware statistic type is provided implicitly by user, `delayed` hardware counter is allocated and used by the rule.
+
+Create an ACL rule with `delayed` hardware statistics:
+```
+tc filter add dev sw1p1 {ingress|egress} proto ip flower src_ip 1.1.1.0/2 action drop hw_stats delayed
+```
+
+If no hardware counter is available for the rule, the command produces `EINVAL` error, although it may still be possible to create the same rule with `disabled` statistics:
+```
+tc filter add dev sw1p1 {ingress|egress} proto ip flower src_ip 1.1.1.0/2 action drop hw_stats disabled
+```
+
 ## <a id="acl-actions-keys-rules"></a>Supported Actions and Match Keys
 
 ### Supported Actions
@@ -142,7 +168,7 @@ tc qdisc del dev sw1p1 parent ffff:
 * shot (same as drop)
 * pass
 * ok (same as pass)
-* trap
+* trap (only for `ingress` rules)
 * goto
 * police
 * nh
@@ -163,3 +189,5 @@ tc qdisc del dev sw1p1 parent ffff:
 * vlan_ethtype { ipv4 | HEX }
 * type MASKED_TYPE (ip_proto icmp)
 * code MASKED_CODE (ip_proto icmp)
+
+**IMPORTANT:** Due to `iproute2` `tc` issue, the `vlan_ethtype` cannot be configured with icmp type/code matches. Only `protocol ip` is allowed to configure ICMP type/code matches.

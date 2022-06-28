@@ -1,3 +1,6 @@
+## Overview
+IPv4 routing enables you to decide to which IPv4 neighbour a packet is forwarded, based on it's IPv4 header (see rfc791).
+
 When an IP address in assigned to a Switchdev interface or its master bridge - a routing interface is created.  
 For each address and its broadcast and network addresses, traps are configured in PP to make sure that appropriate packets are delivered to the kernel.  
 For example:  
@@ -29,23 +32,165 @@ For .1D a router interface can be created to the bridge itself only.
 `bridge vlan add dev br0 vid 10 self`  
 `ip addr add 192.1684.1/24 dev br0.10`  
 
-## Next-hop Routes  
+## Routes configuration
+
 Static routes are added using the `ip route` command, provided by the `iprote2` package.  
 
-### Example of adding static routes:  
-`ip route add 10.0.2.0/24 via 192.168.0.2 dev sw1p1`  
+### Add connected route
+`ip route add 1.1.1.1/24 dev sw1p1`
 
-To show Linux Routing table:   
+### Add nexthop route
+`ip route add 4.4.4.4 via 1.1.1.2`
 
-`ip route`  
-```
-192.168.0.0/24 dev sw1p1  proto kernel  scope link  src 192.168.0.1
-10.0.2.0/24 via 192.168.0.2 dev sw1p1 offload
-```
-Entries marked with offload flag are programmed to the HW.
+### Add ECMP route
+`ip route add 4.4.4.5 nexthop via 1.1.1.3 nexthop via 1.1.1.4`
+
+### Add blackhole route
+`ip route add blackhole 3.3.3.3`
+
+### Show main routing table
+`ip route show`
+
+Example output:
+
+	1.1.1.0/24 dev sw1p1 scope link linkdown rt_trap
+	blackhole 3.3.3.3 rt_offload
+	4.4.4.4 via 1.1.1.2 dev sw1p1 trap linkdown rt_offload
+	4.4.4.5 linkdown rt_offload
+	        nexthop via 1.1.1.3 dev sw1p1 weight 1 trap linkdown
+	        nexthop via 1.1.1.4 dev sw1p1 weight 1 trap linkdown
+
+#### Flags meaning
+There are two types of flags:
+
+ - LPM:
+     Notify about entry in HW LPM (with `rt_` prefix)
+ - nexthop:
+     Notify about nexthop entry in HW (without `rt_` prefix)
+
+Both flags types exists for nexthop routes and only one LPM flag for other
+types of routes.
+
+Scheme: flags on nexthop route:
+
+	4.4.4.4 via 1.1.1.2 dev sw1p1 trap linkdown rt_offload
+	                               A               A
+	                               |               |
+	                           nexthop flag     LPM flag
+
+Scheme: flags on ECMP route:
+
+	                      LPM flag
+	                       /
+	4.4.4.5 linkdown rt_offload
+	        nexthop via 1.1.1.3 dev sw1p1 weight 1 trap linkdown
+	        nexthop via 1.1.1.4 dev sw1p1 weight 1 trap linkdown
+	                                                A
+	                                                |
+	                                            nexthop flag
+
+Table: LPM/nexthop flags combinations on nexthop route
+
+	|-------------------+-------------------------+----------------------------|
+	| LPM\nexthop       | trap                    | offload                    |
+	|-------------------+-------------------------+----------------------------|
+	| <empty>           | Route is overlapped     | Route is overlapped        |
+	|-------------------+-------------------------+----------------------------|
+	| rt_offload_failed | Unknown behaviour.      | Unknown behaviour.         |
+	|                   | LPM in HW inconsistent. | LPM in HW inconsistent.    |
+	|-------------------+-------------------------+----------------------------|
+	| rt_offload        | Packets trapped         | Packets fully routed by HW |
+	|-------------------+-------------------------+----------------------------|
+
+Table: LPM/nexthop flags combinations on nexthop route via non-switch interface
+
+	|-------------------+-------------------------|
+	| LPM\nexthop       | <empty>                 |
+	|-------------------+-------------------------|
+	| <empty>           | Route is overlapped     |
+	|-------------------+-------------------------|
+	| rt_trap           | Packets trapped         |
+	|-------------------+-------------------------|
+	| rt_offload_failed | Unknown behaviour.      |
+	|                   | LPM in HW inconsistent. |
+	|-------------------+-------------------------|
+
+Table: LPM/nexthop flags combinations on connected route
+
+	|-------------------+-------------------------|
+	| LPM\nexthop       | <empty>                 |
+	|-------------------+-------------------------|
+	| <empty>           | Route is overlapped     |
+	|-------------------+-------------------------|
+	| rt_trap           | Packets trapped         |
+	|-------------------+-------------------------|
+	| rt_offload_failed | Unknown behaviour.      |
+	|                   | LPM in HW inconsistent. |
+	|-------------------+-------------------------|
+
+Table: LPM/nexthop flags combinations on local route
+
+	|-------------------+-------------------------|
+	| LPM\nexthop       | <empty>                 |
+	|-------------------+-------------------------|
+	| <empty>           | Route is overlapped     |
+	|-------------------+-------------------------|
+	| rt_trap           | Packets trapped         |
+	|-------------------+-------------------------|
+	| rt_offload_failed | Unknown behaviour.      |
+	|                   | LPM in HW inconsistent. |
+	|-------------------+-------------------------|
+
+Table: LPM/nexthop flags combinations on blackhole route
+
+	|-------------------+-------------------------|
+	| LPM\nexthop       | <empty>                 |
+	|-------------------+-------------------------|
+	| <empty>           | Route is overlapped     |
+	|-------------------+-------------------------|
+	| rt_offload        | Packets dropped by HW   |
+	|-------------------+-------------------------|
+	| rt_offload_failed | Unknown behaviour.      |
+	|                   | LPM in HW inconsistent. |
+	|-------------------+-------------------------|
+
+## Example
+Here, we show simple example of static routing configuration.
+
+Our topology:
+
+	10.1.1.2       10.1.1.1   11.1.1.1  11.1.1.2   10.2.1.1   10.2.1.2
+	|HS0|---------------|Router0|-----+------|Router1|-----------|HS1|
+	                                   \
+	                                    \
+	                             11.1.1.3\
+	                                |Router2|--------|HS2|
+	                                   10.3.1.1   10.3.1.2
+
+*Our device is "Router0". So next configuration related to "Router0".*
+
+  Add addresses to interfaces:
+  `ip addr add 10.1.1.1/24 dev sw1p1`
+  `ip addr add 11.1.1.1/24 dev sw1p31`
+
+  Add nexthop routes:
+  `ip route add 10.2.1/24 via 11.1.1.2`
+  `ip route add 10.3.1/24 via 11.1.1.3`
+
+  See routing table:
+
+	# ip route show
+	10.1.1.0/24 dev sw1p1 proto kernel scope link src 10.1.1.1 rt_trap
+	11.1.1.0/24 dev sw1p31 proto kernel scope link src 11.1.1.1 rt_trap
+	10.2.1.0/24 via 11.1.1.2 dev sw1p31 offload rt_offload
+	10.3.1.0/24 via 11.1.1.3 dev sw1p31 offload rt_offload
 
 ## NOTES
 * Only IPv4 is supported.
 * Linux Kernel forwarding MUST be enabled.
 * Multicast routing is not supported.  
 * At least one switch port should be added (enslaved) to the bridge before assigning the IP address on the bridge. Otherwise the router interface for the  bridge is not created.
+* Used only local and main tables with default rules
+
+## See also
+* ECMP related configuration: Equal-Cost-Multi-Path-(ECMP).md
