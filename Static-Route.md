@@ -1,6 +1,5 @@
 ## Overview
-IPv4 routing allow you to decide to which IPv4 neighbour packet will be
-forwarded, based on it's IPv4 header (see rfc791).
+IPv4 routing enables you to decide to which IPv4 neighbour a packet is forwarded, based on it's IPv4 header (see rfc791).
 
 When an IP address in assigned to a Switchdev interface or its master bridge - a routing interface is created.  
 For each address and its broadcast and network addresses, traps are configured in PP to make sure that appropriate packets are delivered to the kernel.  
@@ -194,4 +193,4 @@ Our topology:
 * Used only local and main tables with default rules
 
 ## See also
-* About ECMP related configuration: Equal-Cost-Multi-Path-(ECMP).md
+* ECMP related configuration: Equal-Cost-Multi-Path-(ECMP).md
