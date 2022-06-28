@@ -1,8 +1,8 @@
 ## Chain Support
 
-By default, when `tc` filter (rule) is added and the `chain` parameter is omitted, `tc` assumes that chain 0 the default chain used by the user. Chain 0 is also the only chain that is processed by the ACL by default. To process rules in another chain, set the `goto` action of the filter in chain 0.
+By default, when `tc` filter (rule) is added and the `chain` parameter is omitted, `tc` assumes that chain 0 is the default chain used by the user. Chain 0 is also the only chain that is processed by the ACL by default. To process rules in another chain, set the `goto` action of the filter in chain 0.
 
-To insert a filter into a specific chain, the `chain` parameter of `tc filter` command should be used:
+To insert a filter into a specific chain, the `chain` parameter of `tc filter` use the following command:
 ```
 tc filter add dev <DEV> {ingress | egress} chain <CHAIN-INDEX> flower [MATCH(es)] action <ACTION>
 ```
@@ -39,16 +39,16 @@ tc chain del dev sw1p1 ingress chain 1
 
 ## Chain Template Support
 
-Whenever chain is created (implicit chain 0, or other), the driver allocates enough memory for all possible supported match keys in the filter that are on that chain. In the case that not all matches in the filter are used, some of the memory will be wasted (not used). The number of rules is not be affected i.e., the total number of possible rules is the same.
+Whenever a chain is created (implicit chain 0, or other), the driver allocates enough memory for all possible supported match keys in the filter that are on that chain. In the case that not all matches in the filter are used, some of the memory will be wasted (not used). The number of rules is not be affected i.e., the total number of possible rules is the same.
 To overcome this problem and use TCAM memory more efficiently, use the `tc` chain template feature. This feature is useful if you know in advance, what keys you need to use on a given chain. For example, you might only need matching on a destination IP address.
 
-Chain templates enable you to specify the shape that filters on this chain are going to have. The Driver can use the this information to configure the hardware optimally to support the requested matching keys.
+Chain templates enable you to specify the shape that filters on this chain are going to have. The Driver can use this information to configure the hardware optimally to support the requested matching keys.
 To configure templates in the chain, you must explicitly create a chain with a template. The configuration looks like this:
 ```
 tc chain add dev <DEV> {ingress | egress}  chain <CHAIN-INDEX> flower <MATCH-TEMPLATE>
 ```
 
-Where, MATCH-TEMPLATE is the match list in this chain. The format is same as specifying matches when adding the filters. Action is not required for this operation.
+Where, MATCH-TEMPLATE is the match list in this chain. The format is the same as specifying matches when adding the filters. Action is not required for this operation.
 
 For example, to create a chain with Source IP matched with Mask 16, use this command:
 ```
