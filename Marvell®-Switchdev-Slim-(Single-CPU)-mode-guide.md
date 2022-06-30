@@ -70,7 +70,8 @@ git clone https://github.com/Marvell-switching/dent-artifacts
 cd dent-artifacts
 git checkout slim
 
-cp ../dentOS/sm/dent-artifacts/REPO/stretch/packages/binary-arm64/sw-agentd_3.2.2_arm64.deb .
+cd ../dentOS/sm/dent-artifacts
+cp -r ../../../dent-artifacts/* .
 
 cd ../..
 ```
@@ -197,6 +198,13 @@ apt-cacher-ng
 make rebuild  
 make arm64  
 ```
+
+Output ONIE installer is created in the following directory: RELEASE/stretch/arm64/DENTOS-…ARM64_INSTALLED_INSTALLER
+From the ONIE, scp the file and install it using the following command:
+```
+onie-nos-install DENTOS-…ARM64_INSTALLED_INSTALLER
+```
+
 ### Rebuilding DENT
 Normally, rebuilding DENT from scratch requires full folder erase, clone and file download.
 In order to quickly force DENT platform and kernel rebuild without the above long process,
