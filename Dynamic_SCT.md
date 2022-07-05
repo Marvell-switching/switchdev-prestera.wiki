@@ -14,7 +14,8 @@ VRRP	|	7	|	200
 OSPF	|	7	|	1000
 ISIS	|	7	|	1000
 LLDP	|	6	|	200
-CoPP	|	6	|	200
+802.1X PAE | 6 | 200
+CDP	|	6	|	200
 SSH	|	5	|	1000
 Telnet	|	5	|	200
 DHCP BC	|	4	|	100
