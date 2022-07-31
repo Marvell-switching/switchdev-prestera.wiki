@@ -30,7 +30,7 @@ For .1D a router interface can be created to the bridge itself only.
 `ip addr add 192.1684.1/24 dev br0.10`  
 
 ## Next-hop Routes  
-Static routes are added using the `ip route` command, provided by the `iprote2` package.  
+Static routes are added using the `ip route` command, provided by the `iproute2` package.  
 
 ### Example of adding static routes:  
 `ip route add 10.0.2.0/24 via 192.168.0.2 dev sw1p1`  
