@@ -77,5 +77,4 @@ Multicast router is absent	|	Flooded in regards to the MDB table	|	Flooded to ev
 ### Limitations
 - Trapping IGMP packets is enabled by default, and cannot be disabled.
 - The switch supports IGMPv3 snooping based only on the destination multicast IP address (Basic IGMPv3 Snooping Support). It does not support snooping based on a source IP address or proxy report (Linux limitation).
-- Linux doesn’t notify driver asyncronously that bridge driver hit the maximum number of mdb entries, and disabled the multicast processing. This leads to a situation, where mdb would be still intact, even when Linux disabled mdb processing.
 - Since linux bridge driver (and prestera switchdev driver respectively) handle MDB entries by matched DA MAC address and not IPv4 address, adding an MDB address matched by Ipv4 address might invoked receiving multicast traffic from multiple multicast groups (since Ipv4 address is being transformed into a wider MAC address range). 

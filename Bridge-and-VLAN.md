@@ -73,6 +73,9 @@ The following bridge port attributes can be configured:
 * Learning – Controls whether a given port will learn MAC addresses from received traffic or not.  
  If learning is off, the bridge will end up flooding any traffic for which it has no FDB entry. By default this flag is on.
 * Flooding – controls whether a given port floods unicast traffic for which there is no FDB entry. By default, this flag is on.  
+* Bridge port locked – a port that is not a subject to flooding unknown (UC, MC) traffic, nor to an automatic learning when locked.  
+ Locked port forwards only mac-authorized traffic (SA MAC address is persistent in the FDB - user should add a static FDB entry, which is treated as mac-auth entry).  
+ In case if there's no mac-authorized entries in the FDB, port's only capable of trapping the PAE (802.1x) packets.  
 
 To set learning and flooding attributes:  
 `bridge link set dev DEV learning {on/off} flood {on/off}`  
