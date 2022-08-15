@@ -1,6 +1,8 @@
 ## Chain Support
 
-By default, when `tc` filter (rule) is added and the `chain` parameter is omitted, `tc` assumes that chain 0 is the default chain used by the user. Chain 0 is also the only chain that is processed by the ACL by default. To process rules in another chain, set the `goto` action of the filter in chain 0.
+By default, when `tc` filter (rule) is added and the `chain` parameter is omitted, `tc` assumes that chain 0 is the default chain used by the user. Chain 0 is also the only chain that is processed by the ACL by default. 
+
+To process rules in another chain, set the `goto` action of the filter in chain 0.
 
 To insert a filter into a specific chain, the `chain` parameter of `tc filter` use the following command:
 ```
