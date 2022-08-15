@@ -4,7 +4,7 @@ By default, when `tc` filter (rule) is added and the `chain` parameter is omitte
 
 To process rules in another chain, set the `goto` action of the filter in chain 0.
 
-To insert a filter into a specific chain, the `chain` parameter of `tc filter` use the following command:
+To insert a filter into a specific chain, edit the `chain` parameter of `tc filter`, using the following command:
 ```
 tc filter add dev <DEV> {ingress | egress} chain <CHAIN-INDEX> flower [MATCH(es)] action <ACTION>
 ```
