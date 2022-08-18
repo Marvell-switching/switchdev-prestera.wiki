@@ -1,22 +1,22 @@
 Linux bridge is a way to connect two ethernet segments together in a protocol independent way. Packets are forwarded based on the ethernet address, rather than the IP address (like a router). Since forwarding is done at Layer 2, all protocols can go transparently through a bridge.  
-The Linux bridge code implements a subset of the ANSI/IEEE 802.1d standard. [1]. Bridge and VLAN is supported on Linux kernels 2.4.x and 2.6.x.  
+The Linux bridge code implements a subset of the ANSI/IEEE 802.1d standard. [1]. Bridge and VLAN are supported on Linux kernels 2.4.x and 2.6.x.  
 
-Linux Bridge supports the following bridges types, defined by 1EEE 802.1Q standard:  
+Linux Bridge supports the following bridge types, defined by 1EEE 802.1Q standard:  
 - VLAN-Unaware Bridge : Bridge that does not recognize VLAN Tagged Packets. This is the default.
 - VLAN-Aware Bridge : Bridge that recognizes packets with with one or more VLAN tags and a port can be configured as a tagged or untagged member of a VLAN.
 
 ## Bridge Device Configuration
-* Create a Bridge (By default linux bridge is VLAN-unaware):  
+* Create a Bridge (By default, a linux bridge is VLAN-unaware):  
 `ip link add name br0 type bridge`
 * Delete a Bridge:  
 `ip link del dev br0`
-* Make a Bridge VLAN-aware:  
+* Set a Bridge to be VLAN-aware:  
 `ip link set dev br0 type bridge vlan_filtering 1`
 
 A Linux bridge forwards packets based on FDB data.  
 * To display bridge FDB data:  
 `bridge fdb`  
-Output:  
+Example Output:  
 `52:54:00:12:35:01 dev sw1p1 master br0 permanent`  
 `00:02:00:00:02:00 dev sw1p1 master br0 offload`   
 `00:02:00:00:02:00 dev sw1p1 self`  
@@ -89,5 +89,5 @@ Initially, all entries are treated as static. Once the first upstream patch is p
 * To delete the static FDB entry:  
 `bridge fdb delete ADDR dev DEV master static [vlan VID]`  
 
-## NOTES
+## Limitations
 * Changing bridge mode while switch ports are bound to it, generates an error. 
