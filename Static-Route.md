@@ -60,16 +60,13 @@ Example output:
 	        nexthop via 1.1.1.3 dev sw1p1 weight 1 trap linkdown
 	        nexthop via 1.1.1.4 dev sw1p1 weight 1 trap linkdown
 
-#### Flags meaning
+#### Static Route Flags
 There are two types of flags:
 
  - LPM:
-     Notify about entry in HW LPM (with `rt_` prefix)
+     Notify about entry in HW LPM (with `rt_` prefix). This flag is supported on all route types
  - nexthop:
-     Notify about nexthop entry in HW (without `rt_` prefix)
-
-Both flags types exists for nexthop routes and only one LPM flag for other
-types of routes.
+     Notify about nexthop entry in HW (without `rt_` prefix). This flag is supported only for nexthop routes
 
 Scheme: flags on nexthop route:
 
@@ -155,7 +152,7 @@ Table: LPM/nexthop flags combinations on blackhole route
 	|-------------------+-------------------------|
 
 ## Example
-Here, we show simple example of static routing configuration.
+The following is an example of a simple static routing configuration.
 
 Our topology:
 
@@ -167,7 +164,7 @@ Our topology:
 	                                |Router2|--------|HS2|
 	                                   10.3.1.1   10.3.1.2
 
-*Our device is "Router0". So next configuration related to "Router0".*
+*Our device is "Router0". So the next configuration is related to "Router0".*
 
   Add addresses to interfaces:
   `ip addr add 10.1.1.1/24 dev sw1p1`
@@ -185,7 +182,7 @@ Our topology:
 	10.2.1.0/24 via 11.1.1.2 dev sw1p31 offload rt_offload
 	10.3.1.0/24 via 11.1.1.3 dev sw1p31 offload rt_offload
 
-## NOTES
+## Limitations and Assumptions
 * Only IPv4 is supported.
 * Linux Kernel forwarding MUST be enabled.
 * Multicast routing is not supported.  
