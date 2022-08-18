@@ -11,11 +11,11 @@ Access Control Lists (ACL) enable you to apply policies on traffic flows by sett
 
 ## <a id="acl-configuration"></a>ACL Configuration
 
-To offload Linux ACL configuration to netdevs, which represent Marvell switch ports, you can use the [TC flower filter tool](https://man7.org/linux/man-pages/man8/tc-flower.8.html).
+To offload Linux ACL configuration to netdevs, which represent Marvell switch ports, use the [TC flower filter tool](https://man7.org/linux/man-pages/man8/tc-flower.8.html).
 
 ### Add ACL Rules
 
-Before configuring match rules on switch ports, you must first create the queuing disciplines (qdiscs) to which the flower classifier is attached. In order to prepare for the addition of flower rules, either add the `ingress` qdisc, or `clsact` qdisc to the port, using the following `tc` command:
+Before configuring match rules on switch ports, you must create the queuing disciplines (qdiscs) to which the flower classifier is attached. Add the `ingress` qdisc, or a `clsact` qdisc to the port, using the following `tc` command:
 ```
 tc qdisc add dev DEV-NAME {ingress|clsact}
 ```
@@ -44,7 +44,7 @@ qdisc ingress ffff: dev sw1p1 parent ffff:fff1 -------------
 qdisc clsact ffff: dev sw1p10 parent ffff:fff1
 ```
 
-The rest of the examples in this document uses `clsact` qdisc and generic commands for ACL rule configuration.
+The rest of the examples in this section use `clsact` qdisc and generic commands for ACL rule configuration.
 
 ACL rule configuration uses the following format:
 ```
@@ -86,7 +86,7 @@ To add a pass rule with a different source IP address:
 tc filter add dev sw1p1 ingress protocol ip pref 20 flower skip_sw src_ip 192.168.1.2 action pass
 ```
 
-To trap to a CPU rule:
+To add a rule to trap-to-CPU:
 ```
 tc filter add dev sw1p1 ingress protocol ip pref 30 flower skip_sw src_ip 192.168.1.3 action trap
 ```
@@ -190,4 +190,6 @@ tc filter add dev sw1p1 {ingress|egress} proto ip flower src_ip 1.1.1.0/2 action
 * type MASKED_TYPE (ip_proto icmp)
 * code MASKED_CODE (ip_proto icmp)
 
-**IMPORTANT:** Due to `iproute2` `tc` issue, the `vlan_ethtype` cannot be configured with icmp type/code matches. Only `protocol ip` is allowed to configure ICMP type/code matches.
+**Limitation** 
+
+Due to `iproute2` `tc` issue, the `vlan_ethtype` cannot be configured with icmp type/code matches. Use `protocol ip` to configure ICMP type/code matches.
