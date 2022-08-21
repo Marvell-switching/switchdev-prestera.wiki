@@ -31,7 +31,7 @@ To create the `clsact` qdisc:
 tc qdisc add dev sw1p10 clsact
 ```
 
-> **NOTE:** `ingress` qdisc supports adding rules on `ingress` only.  `clsact` qdisc support adding rules on both `ingress` and `egress` qdisks.
+> **NOTE:** `ingress` qdisc supports adding rules on `ingress` only.  `clsact` qdisc supports adding rules on both `ingress` and `egress` qdisks.
 
 To list the existing qdiscs:
 ```
