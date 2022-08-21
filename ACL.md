@@ -192,4 +192,4 @@ tc filter add dev sw1p1 {ingress|egress} proto ip flower src_ip 1.1.1.0/2 action
 
 **Limitation** 
 
-Due to `iproute2` `tc` issue, the `vlan_ethtype` cannot be configured with icmp type/code matches. Use `protocol ip` to configure ICMP type/code matches.
+Due to the `iproute2` `tc` issue, the `vlan_ethtype` cannot be configured with icmp type/code matches. Use `protocol ip` to configure ICMP type/code matches.
