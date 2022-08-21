@@ -36,13 +36,13 @@ tc chain del dev sw1p1 ingress chain 1
 * Up to 3 chains are supported (chain index 0, 1, and 2) on `ingress`, and only 1 chain (chain index 0) on `egress`.
 * `goto` action is supported only on `ingress`.
 * Only forward `goto` chaining is supported. Setting a backward `goto` chain raises an error.
-* Setting a `goto` action on an unsupported chain sets the rule to be processed without modification, and no action is applied to packet-matching the rule (e.g., the packet will be processed by next pipeline engines). No error is raised by the `tc` tool.
+* Setting a `goto` action on an unsupported chain sets the rule to be processed without modification. The packet will be processed by the next pipeline engines. No error is raised by the `tc` tool.
 * `goto` does not support multiple actions.
 
 ## Chain Template Support
 
-Whenever a chain is created (implicit chain 0, or other), the driver allocates enough memory for all possible supported match keys in the filter that are on that chain. In the case that not all matches in the filter are used, some of the memory will be wasted (not used). The number of rules is not be affected i.e., the total number of possible rules is the same.
-To overcome this problem and use TCAM memory more efficiently, use the `tc` chain template feature. This feature is useful if you know in advance, what keys you need to use on a given chain. For example, you might only need matching on a destination IP address.
+Whenever a chain is created (implicit chain 0, or other), the driver allocates enough memory for all possible supported match keys in the filter that are on that chain. In the case that not all matches in the filter are used, some of the memory will be wasted (not used). The number of rules is not affected i.e., the total number of possible rules is the same.
+To use TCAM memory more efficiently, use the `tc` chain template feature. This feature is useful if you know in advance, what keys you need to use on a given chain. For example, you might only need matching on a destination IP address.
 
 Chain templates enable you to specify the shape that filters on this chain are going to have. The Driver can use this information to configure the hardware optimally to support the requested matching keys.
 To configure templates in the chain, you must explicitly create a chain with a template. The configuration looks like this:
@@ -71,7 +71,7 @@ tc chain add dev sw1p1 ingress chain 2 src_mac 00:11:22:33:44:55
 Assumptions and limitations from [previous section](#chain-support-limitations) apply to templates as well.
 
 * If a chain template create fails by Switchdev driver, the command itself will not fail (kernel limitation). But, adding the hardware rule into that chain will be rejected by the kernel and an error is returned.
-* Maximum number of different chain templates is 6 per chain. But there is also one template reserved for NAT (this template is 20B key format) which is created in chain 1. So, the user can create 6 templates in chain 0, 5 templates in chain 1, and 6 templates in chain 2 (17 different templates in total).
+* The maximum number of different chain templates is 6 per chain. But there is also one template reserved for NAT (this template is 20B key format) which is created in chain 1. So, you can create 6 templates in chain 0, 5 templates in chain 1, and 6 templates in chain 2 (17 different templates in total).
 * Different chain templates - are templates that have different match criteria and those criteria do not fit into any existing templates. See [next](#chain-template-reuse) section for information on how to allocate templates.
 
 ## Chain Template Reuse
