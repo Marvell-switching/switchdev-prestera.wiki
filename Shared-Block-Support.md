@@ -1,6 +1,6 @@
 ## Shared Block Support
 
-`tc` shared blocks is a feature that enables binding several ports to the same list of filter rules.
+`tc` shared block is a feature that enables binding several ports to the same list of filter rules.
 
 Consider a case where you have 2 netdevices, you create `clsact` qdisc on both. Now if you want to add an identical set of filter rules to both, you need to add them twice. One port for each qdisc. That is of course doable, but when the filters are offloaded to the hardware with a limited number of entries, the duplication may become a scale issue. Sharing of blocks aims to resolve that.
 
