@@ -90,4 +90,4 @@ Initially, all entries are treated as static. Once the first upstream patch is p
 `bridge fdb delete ADDR dev DEV master static [vlan VID]`  
 
 ## Limitations
-* Changing bridge mode while switch ports are bound to it, generates an error. 
+* Before changing the mode of a Bridge, you must unbind any switch ports that are bound to it. Changing bridge mode while switch ports are bound to it, generates an error. 
