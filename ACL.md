@@ -15,7 +15,7 @@ To offload Linux ACL configuration to netdevs, which represent Marvell switch po
 
 ### Add ACL Rules
 
-Before configuring match rules on switch ports, you must create the queuing disciplines (qdiscs) to which the flower classifier is attached. Add the `ingress` qdisc, or a `clsact` qdisc to the port, using the following `tc` command:
+Before configuring match rules on switch ports, you must create the queuing disciplines (qdiscs) to which the flower classifier is attached. Add a `ingress` qdisc, or a `clsact` qdisc to the port, using the following `tc` command:
 ```
 tc qdisc add dev DEV-NAME {ingress|clsact}
 ```
