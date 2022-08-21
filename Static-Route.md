@@ -187,7 +187,7 @@ Our topology:
 * Linux Kernel forwarding MUST be enabled.
 * Multicast routing is not supported.  
 * At least one switch port should be added (enslaved) to the bridge before assigning the IP address on the bridge. Otherwise the router interface for the  bridge is not created.
-* Used only local and main tables with default rules
+* Use only local and main tables with default rules
 
 ## See also
 * ECMP related configuration: Equal-Cost-Multi-Path-(ECMP).md
