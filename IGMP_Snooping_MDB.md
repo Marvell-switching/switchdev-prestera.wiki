@@ -1,27 +1,28 @@
-Linux bridge is a way to connect two Ethernet segments together in a protocol independent way. Packets are forwarded based on Ethernet address, rather than IP address (like a router). Since forwarding is done at Layer 2, all protocols can go transparently through a bridge.  
+Linux bridge enables connecting two Ethernet segments together in a protocol independent way. Packets are forwarded based on Ethernet address, rather than IP address (like a router). Since forwarding is done at Layer 2, all protocols can go transparently through a bridge.  
 IGMP snooping is done by trapping the IGMP packets to the CPU (host CPU). The trapping is needed to listen on the IGMP conversation between hosts and routers and maintain a map of which links need which IP multicast transmission – to control delivery of IP Multicast.  
-To enable the multicast flooding bridge must be created first. Then the switchports that are meant to receive multicast traffic should be enslaved by this bridge device. The user must then create a multicast group that enables the multicast traffic flooding between enslaved ports that are assigned to a multicast group.
+Multicast flooding requires creating a bridge, then you need to bond (enslave) the switchports that are meant to receive multicast traffic by this bridge device. The final step is to create a multicast group that enables the multicast traffic flooding between enslaved ports that are assigned to a multicast group.
 
 ### MDB entry
 
 MDB is a Multicast group database entry. These objects contain known L2 multicast group addresses (mac address) on a link.  
-Bridge driver keeps track of all registered multicast groups by grouping them into 'multicast groups', which could hold more than one interface joined (group member).
+Bridge driver keeps track of all registered multicast groups by grouping them into 'multicast groups', which can hold more than one interface joined (group member).
 
-### User configuration - creating a static MDB group 
+### Creating a static MDB group 
 
 A bridge is created by running:  
 `ip link add name br0 type bridge`  
 or  
 `brctl addbr br0`  
 
-To create a group (or add port to already existing group) the following command is used:  
+To create a group (or add port to an already existing group) use the following command:  
 `bridge mdb add dev br0 port veth1 grp 01:00:00:00:00:04 permanent vid 1` (*with MAC specified*)  
 `bridge mdb add dev br0 port veth1 grp 239.255.255.255 permanent vid 1` (*with IP addr group specified*)   
-__dev DEV__ *the interface where this group address is associated.*  
-__port PORT__ *the port whose link is known to have members of this multicast group.*  
-__grp GROUP__ the multicast group address (Ipv4, Ipv6 or L2 Multicast) whose members reside on the link connected to the port.  
-__permanent__ *the mdb entry is permanent*  
-__temp__ *the mdb entry is temporary (default)*  
+Where, 
+* __dev DEV__ *the interface where this group address is associated.*  
+* __port PORT__ *the port whose link is known to have members of this multicast group.*  
+* __grp GROUP__ the multicast group address (Ipv4, Ipv6 or L2 Multicast) whose members reside on the link connected to the port.  
+* __permanent__ *the mdb entry is permanent*  
+* __temp__ *the mdb entry is temporary (default)*  
 **NOTE**: prestera driver support both regular ports as well as LAG interfaces taking part in multicast flooding.
 
 ### User configuration - deleting single MDB group
