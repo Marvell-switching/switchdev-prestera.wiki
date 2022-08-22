@@ -7,14 +7,14 @@ DHCP (Dynamic Host Configuration Protocol) is a protocol used to dynamically ass
 
 ## <a id="dhcp-client"></a>DHCP Client
 
-DHCP client can be used with switchport, bridge, bond and vlan sub-interface.
+DHCP client can be used with a switchport, bridge, bond, or a VLAN sub-interface.
 
-To start DHCP client on switchport
+To start a DHCP client on a switchport:
 ```
 dhclient swp1
 ```
 
-To start DHCP clinet on bridge
+To start a DHCP client on a bridge:
 ```
 ip link add name br0 type bridge
 ip link set swp1 master br0
@@ -22,14 +22,14 @@ ip lint set swp1 up
 dhclient br0
 ```
 
-To start DHCP clinet on bond
+To start a DHCP client on a bond:
 ```
 ip link add bond1 type bond mode 802.3ad
 ip link set swp1 master bond1
 ip lint set swp1 up
 dhclient bond1
 ```
-To start DHCP clinet on vlan sub-interface
+To start a DHCP client on a VLAN sub-interface:
 ```
 ip link add name br0 type bridge vlan_filtering 1
 ip link set dev br0 up
