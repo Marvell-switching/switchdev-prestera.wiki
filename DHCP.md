@@ -46,9 +46,9 @@ For more information about dhclient option, see [man page](https://linux.die.net
 ## <a id="dhcp-server"></a>DHCP Server
 A DHCP server listens to UDP port 67 and dynamically assigns IP addresses and other network parameters to DHCP clients. 
 
-DHCP server can be used with switchport, bridge, bond and vlan sub-interface.
+A DHCP server can be used with a switchport, bridge, bond, or a VLAN sub-interface.
 
-The following is an example configuration ofa  DHCP server for a network 10.0.0.0/24
+The following is an example configuration of a  DHCP server for a network 10.0.0.0/24
 
 Contents of "/etc/dhcp/dhcpd.conf"
 
