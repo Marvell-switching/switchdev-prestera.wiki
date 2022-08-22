@@ -19,11 +19,11 @@ To create a group (or add port to an already existing group), enter the followin
 `bridge mdb add dev br0 port veth1 grp 239.255.255.255 permanent vid 1` (*with IP addr group specified*)   
 
 Where,  
-* __dev DEV__ *the interface where this group address is associated.*  
-* __port PORT__ *the port whose link is known to have members of this multicast group.*  
-* __grp GROUP__ the multicast group address (Ipv4, Ipv6 or L2 Multicast) whose members reside on the link connected to the port.  
-* __permanent__ *the mdb entry is permanent*  
-* __temp__ *the mdb entry is temporary (default)*  
+* __dev DEV__ *is the interface where this group address is associated.*  
+* __port PORT__ *is the port whose link is known to have members of this multicast group.*  
+* __grp GROUP__ *is the multicast group address (Ipv4, Ipv6 or L2 Multicast) whose members reside on the link connected to the port.*  
+* __permanent__ *indicates that the mdb entry is permanent*  
+* __temp__ *indicates that the mdb entry is temporary (default)*  
 **NOTE**: The Prestera driver supports both regular ports, as well as LAG interfaces, taking part in multicast flooding.
 
 ### Deleting a single MDB group
