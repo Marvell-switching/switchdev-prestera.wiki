@@ -13,11 +13,13 @@ tc qdisc add dev <PORT> clsact
 tc filter add dev <PORT> ingress matchall skip_sw action mirred egress mirror dev <TO-PORT>
 ```
 
-where `<PORT>` is the switchdev mirror port and `<TO-PORT>` – is this switchdev port which is used for mirrored traffic analysis.
+Where,
+* `<PORT>` is the switchdev mirror port
+* `<TO-PORT>` is this switchdev port which is used for mirrored traffic analysis.
 
 The first `ingress` in the command refers to the direction of original traffic. The latter `egress` refers to the queue where the mirrored traffic is put and must always be `egress`.
 
-The `skip_sw` flag indicates that mirroring should only take place in the hardware. Without this option, the rule will be handled by kernel and hardware.
+The `skip_sw` flag indicates that mirroring should only take place in the hardware. Without this option, the rule is handled by the kernel and hardware.
 
 ## <a id="mirror-traffic-from-multiple-ports"></a>Mirror Traffic From Multiple Ports
 
@@ -31,11 +33,9 @@ tc filter add block 1 ingress matchall skip_sw action mirred egress mirror dev s
 
 ## <a id="bandwidth-distribution"></a>Bandwidth Distribution
 
-In case we have N source ports and a single D analyzer port, the bandwidth distribution will be as following:
+In case we have N source ports and a single D analyzer port, all ports have the same speed i.e. 10G and they are sending 100% traffic (line rate) to the same queue. The traffic distribution will be best effort, expected that D will receive ~10G/N from each port.
 
-Assume that all ports have the same speed i.e. 10G and they are sending 100% traffic (line rate) to the same queue. The traffic distribution will be best effort, expected that D will receive ~10G/N from each port.
-
-In case we also have F ports that are sending data traffic to port D. The distribution will be the same ~10G(N+F) from each port N, F. Data traffic will not have any priority over mirrored traffic. In other words mirrored and data traffic are fighting for the bandwidth of analyzer port (bandwidth will be distributed equally and this is expected).
+In case we also have F ports that are sending data traffic to port D. The distribution will be the same ~10G(N+F) from each port N, F. Data traffic will not have any priority over mirrored traffic. In other words mirrored and data traffic are fighting for the bandwidth of analyzer port (bandwidth is distributed equally).
 
 	If bandwidth(N+F) > bandwidth(D)
 		Losses are expected for both mirrored and data traffic
@@ -51,9 +51,9 @@ Mirrored packets queued on an analyzer port are **not** subject to eVLAN/VLAN or
 
 * Only ingress mirroring is supported.
 * Up to 7 target/destination/analyzer ports are supported.
-* Number of filter (rules) are limited by supported number of port mirror combinations.
-* The filter rule priority should be higher than min priority of all flower rules already installed (see [ACL Configuration](ACL#acl-configuration)). `matchall` filter takes precedence over flower ACL rules.
-* Number of filters created does not affect maximum number of ACL rules.
+* The number of filter (rules) are limited by the number of supported port mirror combinations.
+* The filter rule priority should be higher than the minimum priority of all flower rules already installed (see [ACL Configuration](ACL#acl-configuration)). `matchall` filter takes precedence over flower ACL rules.
+* The number of filters created does not affect the maximum number of ACL rules.
 * Port mirroring is supported on physical ports only (switchdev ports, lag members).
 * Mirroring is possible only to switchdev ports.
 * Drop counter statistic is not supported.
