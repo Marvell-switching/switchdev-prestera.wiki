@@ -17,6 +17,7 @@ or
 To create a group (or add port to an already existing group), enter the following command:  
 `bridge mdb add dev br0 port veth1 grp 01:00:00:00:00:04 permanent vid 1` (*with MAC specified*)  
 `bridge mdb add dev br0 port veth1 grp 239.255.255.255 permanent vid 1` (*with IP addr group specified*)   
+
 Where,  
 * __dev DEV__ *the interface where this group address is associated.*  
 * __port PORT__ *the port whose link is known to have members of this multicast group.*  
