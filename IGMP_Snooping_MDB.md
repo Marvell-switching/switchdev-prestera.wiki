@@ -14,29 +14,30 @@ A bridge is created by running:
 or  
 `brctl addbr br0`  
 
-To create a group (or add port to an already existing group) use the following command:  
+To create a group (or add port to an already existing group), enter the following command:  
 `bridge mdb add dev br0 port veth1 grp 01:00:00:00:00:04 permanent vid 1` (*with MAC specified*)  
 `bridge mdb add dev br0 port veth1 grp 239.255.255.255 permanent vid 1` (*with IP addr group specified*)   
-Where, 
+Where,  
 * __dev DEV__ *the interface where this group address is associated.*  
 * __port PORT__ *the port whose link is known to have members of this multicast group.*  
 * __grp GROUP__ the multicast group address (Ipv4, Ipv6 or L2 Multicast) whose members reside on the link connected to the port.  
 * __permanent__ *the mdb entry is permanent*  
 * __temp__ *the mdb entry is temporary (default)*  
-**NOTE**: prestera driver support both regular ports as well as LAG interfaces taking part in multicast flooding.
+**NOTE**: The Prestera driver supports both regular ports, as well as LAG interfaces, taking part in multicast flooding.
 
-### User configuration - deleting single MDB group
+### Deleting a single MDB group
 
-To delete a group ( or a single port from a group) the following command should be executed:  
+To delete a group (or a single port from a group), enter the following command:  
 `bridge mdb delete dev br0 port veth1 grp <grp> permanent vid 1`  
-**NOTE**: deleting bridge automatically clears all MDB groups associated within this bridge.
+**NOTE**: Deleting a bridge automatically clears all MDB groups associated with this bridge.
 
-### User configuration - viewing MDB table
+### Viewing an MDB table
 
-To view MDB table the following command should be executed:  
+To view an MDB table, enter the following command:  
 `bridge -d -s mdb show dev bridge`  
-*-d show 'time to live' of any shown MDB group (time till expiration)*  
-*-s show multicast router ports*
+Where,  
+* -d show 'time to live' of any shown MDB group (time till expiration)*  
+* __-s__ show multicast router ports*
 
 ### User configuration - multticast configuring
 
