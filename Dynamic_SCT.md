@@ -1,6 +1,6 @@
 In order to protect CPU from being flooded with traffic it has to process, Switchdev provides a mechanism to limit traffic that gets processed by the CPU - dynamic (runtime) SCT configuration.
 
-The limitation is done per-group in packets per second resolution value.
+The limitation is done per-group in packets-per-second (pps) resolution value.
 There is an initial configuration that is applied by the driver upon initiation. This configuration can be revised by the user.
 
 ### SCT init values
@@ -30,8 +30,8 @@ All other	|	0	|	100
 ACL default trap	|	0-7	|	4000
 
 ## User configuration (temporary debugfs interface for rate configuration)
-The Prestera Driver implenents a set of temporary debugfs interfaces that provide a userspace interface to configure rate limiting (packets per second) of specified packets type / group.
-These are located under root of debugfs mounted point, under ‘prestera/sct/’ subfolder.
+The Prestera Driver implements a set of temporary debugfs interfaces that provide a userspace interface to configure rate limiting (pps) of a specified packet type/group.
+These interface settings are located under root of debugfs mounted point, under ‘prestera/sct/’ subfolder.
 
 ### Reading SCT configuration
 `ls /sys/kernel/debug/prestera/sct/`  
@@ -56,7 +56,7 @@ sct_icmp
 **NOTE**: `/sys/kernel/debug` in this example is shown only because it's the most used mount-point of `debugfs`.
 
 ### Writing (configuring) SCT
-Setting custom rate of some group:  
+Setting a custom rate of a group:  
 `echo 200 >  /sys/kernel/debug/prestera/sct/sct_ssh`  
 `cat /sys/kernel/debug/prestera/sct/sct_ssh`  
 sct_ssh: 200 (pps)
@@ -66,14 +66,14 @@ Limiting of any of the groups available can be disabled (group not limited) by p
 
 ## Rate limiter behavior
 The mechanism in which the static traps are policed is as follows:
-The timeline is split into windows, and each window is 1/100 for Aldrin2 device, and 1/10 for any other device, per sec.
+The timeline is split into windows, and each window is 1/100 for Aldrin2 device, and 1/10 for any other device, per second.
 The Driver counts packets in a window and if they hit a set limit - any excess packets will be dropped during that window.
 
 For example: if a packet type has a limit of 200 pps, then only 20 packets of that type would be allowed in each window.
-And because there are 10 windows in a second the total rate would be 20 * 10 = 200 pps.
+And because there are 10 windows in a second, the total rate would be 20 * 10 = 200 pps.
 But if packets are sent in quick bursts (e.g., 1000 packets at line rate),
 then all of the packets would get counted towards a single window and only 20 packets would be trapped.
 
 ## NOTES
 * 65K is a maximum ('unlimited') SCT value user can set.
-* setting SCT group limit value equal to zero automatically 'disables' (sets 65K_) limit value.
+* Setting SCT group limit value equal to zero automatically 'disables' (sets 65K_) limit value.
