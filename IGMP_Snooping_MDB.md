@@ -38,8 +38,8 @@ To delete a group (or a single port from a group), enter the following command:
 To view an MDB table, enter the following command:  
 `bridge -d -s mdb show dev bridge`  
 Where,  
-* -d show 'time to live' of any shown MDB group (time till expiration)*  
-* __-s__ show multicast router ports*
+* __-d__ *shows 'time to live' of any shown MDB group (time till expiration)*  
+* __-s__ *shows multicast router ports*
 
 ### User configuration - multticast configuring
 
