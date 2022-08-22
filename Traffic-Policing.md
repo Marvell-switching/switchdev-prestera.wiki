@@ -6,7 +6,7 @@ You can configure the device to trap certain packets to the CPU port (Switchdev 
 This feature enables you to set the rate limit and TC of a trapped packet by the ACL according to user-specific values.
 
 ## Rate Limit of a Trapped Packet
-To configure the rate limit and burst size of a trapped packet by the ACL, call the `tc` policer action as part of creating the ACL rule. See [tc-police(8)](https://man7.org/linux/man-pages/man8/tc-police.8.html) for more details on the command format and options used.
+To configure the rate limit and burst size of a packet that was trapped by the ACL, call the `tc` policer action as part of creating the ACL rule. See [tc-police(8)](https://man7.org/linux/man-pages/man8/tc-police.8.html) for more details on the command format and options used.
 
 To trap a packet to the CPU, set the rate limit (bytes/bits per second unit), and burst size of the trap, use the following command:
 ```
@@ -37,7 +37,7 @@ tc qdisc add dev sw1p26 clsact
 tc filter add dev sw1p26 ingress flower skip_sw src_mac 00:B5:4D:B1:32:22 action trap \
 action police rate 1mibps burst 2096 conform-exceed drop
 ```
-**NOTE:** Rule and police of the packet are bound to one port only (sw1p26 in this example). To bind the rule and the policer to multiple ports, use the shared block feature of the `tc` tool. See [ACL documentation](Shared-Block-Support) for more details on how to configure a shared block.
+**NOTE:** The rule and policer of the packet are bound to one port only (sw1p26 in this example). To bind the rule and the policer to multiple ports, use the shared block feature of the `tc` tool. See [ACL documentation](Shared-Block-Support) for more details on how to configure a shared block.
 
 ## Set the TC of a Trapped Packet
 
@@ -80,7 +80,7 @@ The following are several additional notes on policing of dynamic traps:
 * The following parameters for the `policer` action are supported: `rate`, `burst`, and `conform-exceed`.
 * Specifying `rate` as a percentage is not supported.
 * Specifying cell size for the `burst` option is not supported.
-* Specifying the `burst` values as less than the packet size sent to port does not drop all packets. The packets are rate-limited according to the user defined rate.
+* Specifying the `burst` values as less than the packet size sent to port does not drop all packets. The packets are rate-limited according to the user-defined rate.
 
 # Policing Data Path Traffic
 Configuring the policing of data path traffic is similar to the configuration of dynamic traps, except that trap action must not be specified.
@@ -93,7 +93,7 @@ tc ... action police rate RATE burst BYTES conform-exceed drop [action pass]
 ```
 **NOTE:** `action pass` is the default action and can be omitted.
 
-For example, to limit the rate of traffic that matches SMAC 00:B5:4D:B1:32:22 to 100M bytes per second and burst 64000 bytes, enter the following commands:
+For example, to limit the rate of traffic that matches SMAC 00:B5:4D:B1:32:22 to 100M bytes-per-second, and burst size to 64000 bytes, enter the following commands:
 ```
 tc qdisc add dev sw1p26 clsact
 tc filter add dev sw1p26 ingress flower skip_sw src_mac 00:B5:4D:B1:32:22 \
@@ -110,7 +110,7 @@ tc filter add dev sw1p26 ingress .. action police rate 100mbps burst 64000
 tc filter add dev sw1p26 egress .. action police rate 100mbps burst 64000
 ```
 
-## Assigning A Policer to Multiple Ports
+## Assigning a Policer to Multiple Ports
 
 As with dynamic traps, a shared block can be used to police data path traffic for multiple ports. In this case the expected rate is divided among all ports.
 ```
@@ -126,7 +126,7 @@ tc filter add block 2 egress flower skip_sw src_mac 00:B5:4D:B1:32:24 action pol
 
 # Debugging CPU Code Counters
 
-For development, or debugging purposes, it is important to be able to see the number of incoming packets coming per CPU packet code. This enables you to track and refine the static profile setting. This feature should not be released to production.
+For development or debugging purposes, it is important to be able to see the number of incoming packets coming per CPU packet code. This enables you to track and refine the static profile setting. This feature should not be released to production.
 
 ## Enabling Debug CPU Code Counter
 
