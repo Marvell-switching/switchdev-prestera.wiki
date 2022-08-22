@@ -23,7 +23,8 @@ Where,
 * __port PORT__ *is the port whose link is known to have members of this multicast group.*  
 * __grp GROUP__ *is the multicast group address (Ipv4, Ipv6 or L2 Multicast) whose members reside on the link connected to the port.*  
 * __permanent__ *indicates that the mdb entry is permanent*  
-* __temp__ *indicates that the mdb entry is temporary (default)*  
+* __temp__ *indicates that the mdb entry is temporary (default)*   
+
 **NOTE**: The Prestera driver supports both regular ports, as well as LAG interfaces, taking part in multicast flooding.
 
 ### Deleting a single MDB group
