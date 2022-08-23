@@ -1,4 +1,4 @@
-In order to protect CPU from being flooded with traffic it has to process, Switchdev provides a mechanism to limit traffic that gets processed by the CPU - dynamic (runtime) SCT configuration.
+In order to protect the CPU from being flooded with traffic it has to process, Switchdev provides a mechanism to limit traffic that gets processed by the CPU - dynamic (runtime) Secure Control Traffic (SCT) configuration.
 
 The limitation is done per-group in packets-per-second (pps) resolution value.
 There is an initial configuration that is applied by the driver upon initiation. This configuration can be revised by the user.
@@ -72,7 +72,7 @@ The Driver counts packets in a window and if they hit a set limit - any excess p
 For example: if a packet type has a limit of 200 pps, then only 20 packets of that type would be allowed in each window.
 And because there are 10 windows in a second, the total rate would be 20 * 10 = 200 pps.
 But if packets are sent in quick bursts (e.g., 1000 packets at line rate),
-then all of the packets would get counted towards a single window and only 20 packets would be trapped.
+then all of the packets get counted towards a single window and only 20 packets are trapped to CPU.
 
 ## NOTES
 * 65K is a maximum ('unlimited') SCT value user can set.
