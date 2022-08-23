@@ -62,7 +62,7 @@ Output:
 
 
 ## VLAN-Unaware Configurations  
-Multiple VLAN-unaware bridges can be created. This can be used, for example, to separate FDBs:  
+Multiple VLAN-unaware bridges can be created. This can be used, for example, to separate FDBs, as shown in the following example:  
 `ip link add name br1 type bridge`  
 `ip link add name br2 type bridge`  
 `ip link set dev swp1 master br1`  
