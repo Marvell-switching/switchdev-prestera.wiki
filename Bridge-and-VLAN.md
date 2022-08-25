@@ -77,8 +77,9 @@ The following bridge port attributes can be configured:
 To set learning and flooding attributes:  
 `bridge link set dev DEV learning {on/off} flood {on/off}`  
 
-## Static and Sticky FDB Entries
+## Static and Sticky Forwarding Database (FDB) Entries
 
+Forwarding Database (FDB) is managed by the bridge driver.  
 In Linux, FDB entries can be one of the following:  
 * A static FDB entry can be moved to a different port via learning.  
 * A sticky FDB entry does not change its port due to learning.  
