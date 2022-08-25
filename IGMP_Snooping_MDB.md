@@ -5,7 +5,7 @@ Multicast flooding requires creating a bridge, then you need to bond (enslave) t
 ### MDB entry
 
 MDB is a Multicast group database entry. These objects contain known L2 multicast group addresses (mac address) on a link.  
-Bridge driver keeps track of all registered multicast groups by grouping them into 'multicast groups', which can hold more than one interface joined (group member).
+Bridge driver keeps track of all registered multicast groups by grouping them into 'multicast groups', which can hold more than one interface joined to a group (group member).
 
 ### Creating a static MDB group 
 
