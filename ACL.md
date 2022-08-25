@@ -149,7 +149,8 @@ tc qdisc del dev sw1p1 parent ffff:
 
 ### Hardware statistics
 
-According to [tc-actions](https://man7.org/linux/man-pages/man8/tc-actions.8.html) man page, TC rule `action`  supports hardware counters of type: `immediate` or `delayed` (see man for more details). Prestera drivers support only `delayed` hardware counters. 
+According to [tc-actions](https://man7.org/linux/man-pages/man8/tc-actions.8.html) man page, TC rule `action`  supports hardware counters of type: `immediate` or `delayed` (see man for more details). Prestera drivers support only `delayed` hardware counters.  
+ delayed hardware counters Means that in a dump, user gets hardware statistics that might be out of date for some time, maybe couple of seconds. This is the case when driver polls statistics updates periodically, or when it gets an asynchronic statistics update from the device.
 In addition, hardware counters can be `disabled` to save hardware counter resources during `tc` rule creation. If no hardware statistic type is provided implicitly by user, `delayed` hardware counter is allocated and used by the rule.
 
 Create an ACL rule with `delayed` hardware statistics:
