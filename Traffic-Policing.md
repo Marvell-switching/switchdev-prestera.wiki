@@ -15,7 +15,8 @@ tc ... action trap action police rate RATE burst BYTES conform-exceed drop
 where,
 * `BYTES` indicate the maximum allowed burst in bytes.
 * `RATE` is the rate limit. See RATE parameters of the `tc` option for more information. Possible values are:
-  * **bit or a bare number** - Bits per second
+  * <number> - Bits per second
+  * **bit** - Bits per second
   * **kbit** - Kilobits per second
   * **mbit** - Megabits per second
   * **gbit** - Gigabits per second
