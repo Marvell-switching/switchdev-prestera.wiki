@@ -33,7 +33,7 @@ tc filter add block 1 ingress matchall skip_sw action mirred egress mirror dev s
 
 ## <a id="bandwidth-distribution"></a>Bandwidth Distribution
 
-In case we have N source ports and a single D analyzer port, all ports have the same speed i.e. 10G and they are sending 100% traffic (line rate) to the same queue. The traffic distribution will be best effort, expected that D will receive ~10G/N from each port.
+In case we have N source ports and a single D analyzer port, all ports have the same speed i.e. 10G and they are sending 100% traffic (line rate) to the same queue. The traffic distribution will be best effort, that is, D will receive ~10G/N from each port.
 
 In case we also have F ports that are sending data traffic to port D. The distribution will be the same ~10G(N+F) from each port N, F. Data traffic will not have any priority over mirrored traffic. In other words mirrored and data traffic are fighting for the bandwidth of analyzer port (bandwidth is distributed equally).
 
