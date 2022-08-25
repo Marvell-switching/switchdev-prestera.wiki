@@ -62,7 +62,7 @@ Setting a custom rate of a group:
 sct_ssh: 200 (pps)
 
 ### Disabling SCT
-Limiting of any of the groups available can be disabled (group not limited) by passing ‘0’ value to the specified file interface.
+Set ‘0’ value to the specified file interface to disable SCT limiting.
 
 ## Rate limiter behavior
 The mechanism in which the static traps are policed is as follows:
