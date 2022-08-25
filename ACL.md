@@ -60,17 +60,19 @@ For more information on flower specific parameters, see the [tc-flower man page]
 
 > **NOTE:** The driver does not support all parameters. See [Supported Actions, Keys and Rules](#acl-actions-keys-rules) for the full list of supported actions and keys.
 
-Once the qdisc is created, you can add flower rules which are bound to a specific qdisc/switchdev interface.
+Once the qdisc is created, you can add flower rules which are bound to a specific qdisc/switchdev interface.  
+
+Rules can be defined as software or hardware or both.
+* To define a rule on software only, add the `skip_hw` parameter. 
+* To define a rule on hardware only, add the `skip_sw` parameter. 
+* To define a rule on software and hardware, omit these parameters
+
 For example, to create a flower rule which drops an IP packet with source address `192.168.1.1`, use the following command:
 ```
 tc filter add dev sw1p1 ingress protocol ip pref 10 flower skip_sw src_ip 192.168.1.1 action drop
 ```
 
 This adds a rule with priority (`pref`) 10, matching and dropping every IP packet with the source address `192.168.1.1`.
-
-> **NOTE:** the parameter `skip_sw` instructs the `tc` to skip the insertion of the rule to the kernel's datapath. If this keyword is omitted, the rule is inserted in both the kernel and hardware.
-
-To add the rule to kernel, e.g. filter CPU traffic, use the `skip_hw` key instead.
 
 `tc` rules (filters) are put by order of priority (`pref`). If the priority is omitted, the `tc` will generate priority automatically based on flower rule/actions provided by user. For rules with the same priority, but different match/action value, the rule is added to the end of all rules with this priority. The rule with lowest `pref` number (high priority) is executed first.
 
