@@ -41,9 +41,9 @@ Where,
 * __-d__ *shows 'time to live' of any shown MDB group (time till expiration)*  
 * __-s__ *shows multicast router ports*
 
-### User configuration - multticast configuring
+### Multicast configuration 
 
-To disable(/enable) IGMP snooping on a bridge device, the following cmd is used:  
+To configure multicast bridging (disable/enable IGMP snooping) on a bridge device, use the following command:  
 `ip link set dev bridgeD type bridge mcast_snooping 0` (*where '0' is desired state - either on or off)*
  
 ### Dynamic configuration (ports joining / leaving group due to IGMP control packets) 
