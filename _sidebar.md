@@ -6,12 +6,17 @@ Network Configurations
   - [Bridge and VLAN](bridge-and-vlan)
   - [Link Aggregation (LAG)](link-aggregation-(lag))
   - [STP Configuration](STP-Configuration)
-  - [Link Layer Discovery Protocol (LLDP)](link-layer-discovery-protocol-(lldp))  
+  - [Link Layer Discovery Protocol (LLDP)](link-layer-discovery-protocol-(lldp)) 
+  - [DHCP](DHCP) 
+  - [IGMP_Snooping_MDB](IGMP Snooping MDB)
+  - [SPAN](SPAN)
 - Layer 3 
   - [Static Route](static-route)
   - [Virtual Router Interface (VRF)](virtual-router-interface-(vrf))
   - [Equal Cost Multi Path (ECMP)](equal-cost-multi-path-(ecmp))
   - [Virtual Router Redundancy Protocol (VRRP)](virtual-router-redundancy-protocol-(vrrp))
+- Dynamic SCT 
+  - [Dynamic SCT](Dynamic_SCT)  
 - Quality of Service (QoS)
   - [Control/Data Plane Policing](Traffic-Policing)
   - Priority Mapping
