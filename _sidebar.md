@@ -8,7 +8,7 @@ Network Configurations
   - [STP Configuration](STP-Configuration)
   - [Link Layer Discovery Protocol (LLDP)](link-layer-discovery-protocol-(lldp)) 
   - [DHCP](DHCP) 
-  - [IGMP_Snooping_MDB](IGMP Snooping MDB)
+  - [IGMP Snooping MDB](IGMP_Snooping_MDB)
   - [SPAN](SPAN)
 - Layer 3 
   - [Static Route](static-route)
