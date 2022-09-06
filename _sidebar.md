@@ -8,7 +8,7 @@ Network Configurations
   - [STP Configuration](STP-Configuration)
   - [Link Layer Discovery Protocol (LLDP)](link-layer-discovery-protocol-(lldp)) 
   - [DHCP](DHCP) 
-  - [IGMP Snooping MDB](IGMP_Snooping_MDB)
+  - [IGMP Snooping MDB](IGMP-Snooping-MDB)
   - [SPAN](SPAN)
 - Layer 3 
   - [Static Route](static-route)
@@ -16,7 +16,7 @@ Network Configurations
   - [Equal Cost Multi Path (ECMP)](equal-cost-multi-path-(ecmp))
   - [Virtual Router Redundancy Protocol (VRRP)](virtual-router-redundancy-protocol-(vrrp))
 - Dynamic SCT 
-  - [Dynamic SCT](Dynamic_SCT)  
+  - [Dynamic SCT](Dynamic-SCT)  
 - Quality of Service (QoS)
   - [Control/Data Plane Policing](Traffic-Policing)
   - Priority Mapping
@@ -25,7 +25,7 @@ Network Configurations
   - [Shared Block Support](Shared-Block-Support)
   - [Multi-chain Support](Chain-Support)
   - [Chain Templates Support](Chain-Support#chain-template-support)
-  - [Policing of Dynamic Traps](Traffic-Policing)
+  - [Policing of Dynamic Traps](Policing-of-Dynamic-Traps)
 - Network Address Translation (NAT)
   - [NAT Overview](NAT-overview)
   - [Stateful NAT](NAT-Stateful)
