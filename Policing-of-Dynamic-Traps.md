@@ -1,6 +1,5 @@
-This section describes how to police dynamically trapped packets and data path traffic. This feature is an extension of ACL rules. For more information on how to configure ACL rules see [ACL Configuration](ACL-Configuration). For information about default packet traps see [Dynamic SCT](Dynamic_SCT).
+This section describes how to police dynamically trapped packets and data path traffic. This feature is an extension of ACL rules. For more information on how to configure ACL rules see [ACL Configuration](ACL-Configuration). For information about default packet traps see [Dynamic SCT](Dynamic-SCT).
 
-# Policing of Dynamic Traps
 You can configure the device to trap certain packets to the CPU port (Switchdev port). This is done by the `tc` tool using the `trap` flower action. The default rate limit and TC of the trap is determined by the static profile which equals 4000 pps per TC. By default, the TC assigned to the trap is 3.
 
 This feature enables you to set the rate limit and TC of a trapped packet by the ACL according to user-specific values.
