@@ -25,7 +25,7 @@ Network Configurations
   - [Shared Block Support](Shared-Block-Support)
   - [Multi-chain Support](Chain-Support)
   - [Chain Templates Support](Chain-Support#chain-template-support)
-  - [Policing of Dynamic Traps](Traffic_Policing)
+  - [Policing of Dynamic Traps](Traffic-Policing)
 - Network Address Translation (NAT)
   - [NAT Overview](NAT-overview)
   - [Stateful NAT](NAT-Stateful)
