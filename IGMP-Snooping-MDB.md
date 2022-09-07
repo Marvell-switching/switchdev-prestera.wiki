@@ -25,9 +25,9 @@ Where,
 
 ####Examples  
 The following command creates a group for a MAC address:  
-`bridge mdb add dev br0 port veth1 grp 01:00:00:00:00:04 permanent vid 1` (*with MAC specified*)  
+`bridge mdb add dev br0 port veth1 grp 01:00:00:00:00:04 permanent vid 1`  
 The following command creates a group for an IPv4 address:  
-`bridge mdb add dev br0 port veth1 grp 239.255.255.255 permanent vid 1` (*with IP addr group specified*)   
+`bridge mdb add dev br0 port veth1 grp 239.255.255.255 permanent vid 1`    
 
 
 
