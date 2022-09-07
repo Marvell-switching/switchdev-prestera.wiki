@@ -14,19 +14,19 @@ A bridge is created by running:
 or  
 `brctl addbr br0`  
 
-To create a group (or add port to an already existing group), enter the following command:  
+To create a static MDB group (or add port to an already existing group), enter the following command:  
 `bridge mdb add dev DEV port PORT grp GROUP <permanent|temp>`  
 Where,  
 * `dev DEV` - is the interface where this group address is associated.  
 * `port PORT` - is the port whose link is known to have members of this multicast group.  
 * `grp GROUP` - is the multicast group address (Ipv4, Ipv6 or L2 Multicast) whose members reside on the link connected to the port.  
-* `permanent` - indicates that the mdb entry is permanent  
-* `temp` - indicates that the mdb entry is temporary (default)   
+* `permanent` - indicates that the MDB entry is permanent  
+* `temp` - indicates that the MDB entry is temporary (default)   
 
 __Examples__  
-The following command creates a group for a MAC address:  
+The following command creates a static MDB group for a MAC address:  
 `bridge mdb add dev br0 port veth1 grp 01:00:00:00:00:04 permanent vid 1`  
-The following command creates a group for an IPv4 address:  
+The following command creates a static MDB group for an IPv4 address:  
 `bridge mdb add dev br0 port veth1 grp 239.255.255.255 permanent vid 1`    
 
 
