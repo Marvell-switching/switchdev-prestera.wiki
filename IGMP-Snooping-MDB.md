@@ -19,11 +19,11 @@ To create a group (or add port to an already existing group), enter the followin
 bridge mdb add dev DEV port PORT grp GROUP <permanent|temp> 
 ```
 Where,  
-* `dev DEV` - is the interface where this group address is associated.*  
-* `port PORT` - is the port whose link is known to have members of this multicast group.*  
-* __grp GROUP__ *is the multicast group address (Ipv4, Ipv6 or L2 Multicast) whose members reside on the link connected to the port.*  
-* __permanent__ *indicates that the mdb entry is permanent*  
-* __temp__ *indicates that the mdb entry is temporary (default)*   
+* `dev DEV` - is the interface where this group address is associated.  
+* `port PORT` - is the port whose link is known to have members of this multicast group.  
+* `grp GROUP` - is the multicast group address (Ipv4, Ipv6 or L2 Multicast) whose members reside on the link connected to the port.  
+* `permanent` - indicates that the mdb entry is permanent  
+* `temp` - indicates that the mdb entry is temporary (default)   
 
 ####Examples  
 The following command creates a group for a MAC address: 
