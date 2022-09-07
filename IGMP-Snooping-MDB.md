@@ -23,7 +23,7 @@ Where,
 * `permanent` - indicates that the mdb entry is permanent  
 * `temp` - indicates that the mdb entry is temporary (default)   
 
-#### Examples  
+__Examples__  
 The following command creates a group for a MAC address:  
 `bridge mdb add dev br0 port veth1 grp 01:00:00:00:00:04 permanent vid 1`  
 The following command creates a group for an IPv4 address:  
