@@ -15,9 +15,7 @@ or
 `brctl addbr br0`  
 
 To create a group (or add port to an already existing group), enter the following command:  
-```
-bridge mdb add dev DEV port PORT grp GROUP <permanent|temp> 
-```
+`bridge mdb add dev DEV port PORT grp GROUP <permanent|temp>`  
 Where,  
 * `dev DEV` - is the interface where this group address is associated.  
 * `port PORT` - is the port whose link is known to have members of this multicast group.  
