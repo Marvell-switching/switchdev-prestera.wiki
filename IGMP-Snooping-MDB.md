@@ -15,6 +15,9 @@ or
 `brctl addbr br0`  
 
 To create a group (or add port to an already existing group), enter the following command:  
+...
+bridge mdb add dev DEV port PORT grp GROUP <permanent|temp> 
+...
 `bridge mdb add dev br0 port veth1 grp 01:00:00:00:00:04 permanent vid 1` (*with MAC specified*)  
 `bridge mdb add dev br0 port veth1 grp 239.255.255.255 permanent vid 1` (*with IP addr group specified*)   
 
