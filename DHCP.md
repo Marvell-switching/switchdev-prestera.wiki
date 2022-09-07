@@ -69,11 +69,11 @@ For more information on DHCP Server options, see [wiki page](https://wiki.debian
 
 ## <a id="dhcp-relay"></a>DHCP Relay
 
-A DHCP relay (agent) is a service that forwards DHCP packets between clients and servers that are not on the same physical subnet. It is defined by RFC3046 
+The DHCP Relay Agent (`dhcrelay`) is a service that forwards DHCP packets between clients and servers that are not on the same physical subnet. It is defined by RFC3046. 
 
-The DHCP Relay Agent (dhcrelay) enables the relay of DHCP and BOOTP requests from a subnet with no DHCP server on it, to one or more DHCP servers on other subnets. 
+`dhcrelay` enables the relay of DHCP and BOOTP requests from a subnet with no DHCP server on it, to one or more DHCP servers on other subnets. 
 
-When a DHCP client requests information, the DHCP Relay Agent forwards the request to the list of DHCP servers specified when the DHCP Relay Agent is started. When a DHCP server returns a reply, the reply is broadcast or unicast on the network that sent the original request. 
+When a DHCP client requests information, `dhcrelay` forwards the request to the list of DHCP servers specified when the `dhcrelay` was started. When a DHCP server returns a reply, the reply is broadcast or unicast on the network that sent the original request. 
 
 To configure DHCP relay on an interface, this interface must have an IP address assigned.
 
