@@ -12,7 +12,8 @@ INDEX
 5. Tested host configurations
 This is the buildroot-external project to build an image for the Marvell's Prestera Switch.
 
-1. Preparation
+ 1. Preparation
+
 Install OpenSSL on the host. For debian/Ubuntu: sudo apt-get install libssl-dev Make sure cpp and gcc have the same version: gcc -v && cpp -v
 
 Location of deliverables from GitHub: 
@@ -26,7 +27,7 @@ Location of deliverables from GitHub:
 <strong>Customers with special agreement (3rd party firmware build) who have access to the CPSS agent source code 
 should download it and extract it into the same build machine.</strong>
 
-2. Workflow
+ 2. Workflow
 This section describes the basic build workflow with buildroot to compile & deploy changes made for appDemo or switchdev driver.
 
 In case 2540/2580 PHY is used, the PHY binary (hdr extension) needs to be downloaded from the Marvell support website at https://www.marvell.com/support/extranets.html (signing NDA is required, then you can obtain user and password from your Marvell or distributor FAE). Copy the downloaded 2540/2580 PHY binary files with the hdr extension to the following directory:
@@ -63,7 +64,7 @@ Build packages: Buildroot has several packages which describe how to build compo
 
 package/cpss/cpss-agent - Firmware Agent (Cloned as binary blob from github) package/cpss/cpss-prestera-swdev-kmod - prestera_sw package/cpss/cpss-drivers-kmod - Int, Dma, Mbus kernel modules
 
-3. Rebuilding sources after modification:
+ 3. Rebuilding sources after modification:
 
 The following commands will clean-up and rebuild prestera_sw sources (full rebuild):
 
@@ -78,7 +79,7 @@ make -C output/ac5x_trampoline deploy
 it will deploy contents of output/<build_name>/images/deploy/* folder to SSH_IP:~/<build_name>
 Use custom sources
 
-4. To use custom sources for Buildroot packages (for example linux) it might be specified
+ 4. To use custom sources for Buildroot packages (for example linux) it might be specified
 
 from the command line:
 
@@ -89,8 +90,8 @@ or
 $ LINUX_OVERRIDE_SRCDIR={PATH_TO_LINUX_SRC_DIR} ./build.sh ac5x_trampoline
 This variable should be specified before each Buildroot invocation.
 
-5. Tested host configurations:
+ 5. Tested host configurations:
 
-6.a. Ubuntu 20.04.1 LTS focal, gcc version 9.3.0 (Ubuntu 9.3.0-17ubuntu1~20.04) , kernel 5.4.0-52-generic x86_64 GNU/Linux
+   a. Ubuntu 20.04.1 LTS focal, gcc version 9.3.0 (Ubuntu 9.3.0-17ubuntu1~20.04) , kernel 5.4.0-52-generic x86_64 GNU/Linux
 
-6.b. Ubuntu 18.04.5 LTS bionic, gcc version 7.5.0 (Ubuntu 7.5.0-3ubuntu1~18.04) , kernel 4.15.0-132-generic x86_64 GNU/Linux
+   b. Ubuntu 18.04.5 LTS bionic, gcc version 7.5.0 (Ubuntu 7.5.0-3ubuntu1~18.04) , kernel 4.15.0-132-generic x86_64 GNU/Linux
