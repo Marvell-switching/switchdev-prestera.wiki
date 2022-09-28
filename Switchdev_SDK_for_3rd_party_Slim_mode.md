@@ -10,7 +10,10 @@ INDEX
 3. Rebuilding sources after modifications
 4. Usage of custom source codes, such as custom Linux kernel
 5. Tested host configurations
+
+
 This is the buildroot-external project to build an image for the Marvell's Prestera Switch.
+------------------------------------------------------------------------------------------
 
  1. Preparation
 
