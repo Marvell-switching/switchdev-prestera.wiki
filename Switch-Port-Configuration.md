@@ -25,14 +25,14 @@ Use one of the following commands to set the port administrative status:
 The port Maximum Transmission Unit (MTU) can be set using the following command:  
 `ip link set dev sw1p1 mtu 1500`  
 
-### Jumbo frames support
+### Jumbo Frame Support
 
 Maximum allowed MTU is 9000 bytes. 
-It is only applicable for a packet that are forwarded by the PP. CPU packages are limited to 1500. 
+MTU bigger than 1500 applicable for a packet that ші forwarded by the PP. CPU packages are limited to 1500. 
 Packets with size bigger that 1500 and are subject to trap action will be dropped by the driver. 
 
 Support for jumbo frames is enabled by default on HW. 
-In order to allow PP to forward Jumbo frames MTU on required switchports should be set to desired size.
+To enable the PP to forward Jumbo frames, MTU must be set to desired size, on the required switchports.
 
 `ip link set dev sw1p1 mtu 9000`
 
