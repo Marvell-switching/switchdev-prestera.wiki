@@ -25,7 +25,7 @@ The `egress mirror` refers to the queue where the mirrored traffic is put and mu
 
 ## <a id="mirroring-ingress-and-egress-traffic"></a>Mirroring ingress and egress traffic
 
-To mirror ingress traffic to an analyzer port the user must create an `ingress matchall` filter. And to mirror egress traffic the user must create an `egress matchall` filter:
+To mirror ingress traffic to an analyzer port the user must create an `ingress matchall` filter. To mirror egress traffic the user must create an `egress matchall` filter:
 
 ```
 # mirror ingress traffic from sw1p1 to analyzer port sw1p2
@@ -44,7 +44,7 @@ If egress mirroring is enabled on a port, a copy of the packet, as it was about 
 
 ## <a id="mirror-traffic-from-multiple-ports"></a>Mirror Traffic From Multiple Ports
 
-Mirroring can be applied to multiple port by utilizing shared blocks. For example, mirror all traffic from two ports to one analyzer port:
+Mirroring can be applied to multiple port by utilizing shared blocks. For example, to mirror all traffic from two ports to one analyzer port:
 
 ```
 tc qdisc add dev sw1p1 ingress_block 1 clsact
@@ -58,7 +58,7 @@ tc filter add block 2 egress matchall skip_sw action mirred egress mirror dev sw
 
 ## <a id="bandwidth-distribution"></a>Bandwidth Distribution
 
-In case we have N source ports and a single D analyzer port, all ports have the same speed i.e. 10G and they are sending 100% traffic (line rate) to the same queue. The traffic distribution will be best effort, that is, D will receive ~10G/N from each port.
+In case we have N source ports and a single D analyzer port, all ports have the same speed i.e. 10G and they are sending 100% traffic (line rate) to the same queue. he traffic distribution is "best effort", and we expect that D receives ~10G/N from each port.
 
 In case we also have F ports that are sending data traffic to port D. The distribution will be the same ~10G(N+F) from each port N, F. Data traffic will not have any priority over mirrored traffic. In other words mirrored and data traffic are fighting for the bandwidth of analyzer port (bandwidth is distributed equally).
 

@@ -1,10 +1,10 @@
-The Linux bonding driver provides a method for aggregating multiple network interfaces into a single logical "bonded" interface. The current version of the bonding driver is available in the “drivers/net/bonding” subdirectory of the most recent kernel source. It is recommended to configure bonding via `iproute2` (netlink) or `sysfs`, the old `ifenslave` control utility is obsolete.  
+The Linux bonding driver provides a method for aggregating multiple network interfaces into a single logical "bonded" interface. The current version of the bonding driver is available in the “drivers/net/bonding” subdirectory of the most recent kernel source. It is recommended to configure bonding via `iproute2` (netlink) or `sysfs`. The "ifenslave" control utility is no longer supported.
 ## Bonding Method
 * To create a LAG bond device:  
 `$ ip link add name bond1 type bond mode 802.3ad`  
 `$ ip link add name bond1 type bond mode balance-xor miimon 1000`  
 `$ ip link add name bond1 type bond mode active-backup miimon 1000`  
-**NOTE**: `802.3ad` (LACP), `balance-xor`, and `active-backup` are only supported.  
+**NOTE**: These options are supported: `802.3ad` (LACP), `balance-xor`, `active-backup`  
 **NOTE**: providing MII polling interval with `miimon` is mandatory for `balance-xor`, and `active-backup` to work properly.  
 * To remove a LAG bond device:  
 `$ ip link del dev bond1`  
@@ -72,7 +72,7 @@ To set a bond interface as a part of virtual router, run the following command:
 * Up to 62 LAGs are supported.
 * Up to 8 port members per LAG.
 * Only the bond configuration mechanism is supported.
-* `802.3ad` (LACP), `balance-xor`, and `active-backup` operational modes are only supported.
+* These options are supported: `802.3ad` (LACP), `balance-xor`,`active-backup`.
 * The switchport `sw1pX` must have admin down state in order to add it to LAG (Linux limitation)
 * Binding a port to the LAG device that already has an upper device is not supported.
 * Changing speed/auto-negotiation on a LAG interface is not supported. The speed should be manually changed on all members. (Linux limitation)

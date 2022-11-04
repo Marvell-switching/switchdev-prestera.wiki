@@ -3,14 +3,14 @@ This section describes the Linux configuration of Quality of Service (QoS) on Pr
 # Priority Assignment
 
 Switch Priority (SP) of a packet can be derived from packet headers or assigned by default. The headers that are used when deriving the SP of a packet depend on the Trust Level of the port through which the packet ingressed. The Prestera driver supports two trust modes:
-* L2 trust mode / PCP trust (default, applicable for vlan-aware bridge members)
+* L2 trust mode / PCP trust (default, applicable for VLAN-aware bridge members)
 * L3 trust mode / DSCP trust
 
 ## L2 Trust Mode
 
-By default, all ports are in L2 trust mode. In this mode (if a port is a member of a vlan-aware bridge), the switch will prioritize packets based on their IEEE 802.1p priority. This priority is specified in the packet's Priority Code Point (PCP) field, which is part of the packet's VLAN header. The mapping between PCP and SP is 1:1 and cannot be changed. CFI/DFI bit is not supported, thus this bit does not affect the SP.
+By default, all ports are in L2 trust mode. In this mode (if a port is a member of a VLAN-aware bridge), the switch will prioritize packets based on their IEEE 802.1p priority. This priority is specified in the packet's Priority Code Point (PCP) field, which is part of the packet's VLAN header. The mapping between PCP and SP is 1:1 and cannot be changed. CFI/DFI bit is not supported, thus this bit does not affect the SP.
 
-If the packet does not have 802.1p tagging, or if the port is not a member of a vlan-aware bridge, then the packet is assigned the port-default priority.
+If the packet does not have 802.1p tagging, or if the port is not a member of a VLAN-aware bridge, then the packet is assigned the port-default priority.
 
 ## L3 Trust Mode
 
@@ -57,7 +57,7 @@ dcb app del dev <port> default-prio <SP>      # Delete rule for default <SP>.
 
 ## Mapping Profiles
 
-Marvell HW has 12 mapping profiles, that are used for priority assignment. One of them is reserved for L2 mode and is statically configured, so the user can configure up to 11 unique dscp-prio mapping profiles (L3 mode). Whenever the user adds a new mapping using the `dcb` utility a new profile is allocated. But if the mapping matches an existing one then the profile is shared between all ports with the same mapping:
+Marvell devices have L2 mapping profiles, which are used for priority assignment. One of them is reserved for L2 mode and is statically configured, so the user can configure up to 11 unique dscp-prio mapping profiles (L3 mode). Whenever the user adds a new mapping using the `dcb` utility a new profile is allocated. If the mapping matches an existing one, the profile is shared between all ports with the same mapping:
 ```
 # This will only use 1 profile, which will be shared
 # between ports swp1, swp2, and swp3
@@ -71,16 +71,16 @@ The user can specify multiple dscp-prio maps with a single `dcb` command:
 dcb app add dev swp1 dscp-prio 10:1 20:1 30:5
 ```
 
-But `dcb` will still handle each dscp-prio pair as if it was a separate command:
+But `dcb` will handles each dscp-prio pair as if it was a separate command:
 ```
 dcb app add dev swp1 dscp-prio 10:1
 dcb app add dev swp1 dscp-prio 20:1
 dcb app add dev swp1 dscp-prio 30:5
 ```
 
-This leads to a side effect where if the user has already configured 11 unique profiles, he cannot add a new mapping even if it matches an existing mapping. To overcome this issue, it is advised to use only 10 profiles, so the last one is used to configure the intermediate dscp-prio maps.
+This leads to a side effect where if you already configured 11 unique profiles, you cannot add a new mapping even if it matches an existing mapping. To overcome this issue, it is advised to use only 10 profiles, so the last one is used to configure the intermediate dscp-prio maps.
 
-When the user runs the `dcb app del` command then all of the port mappings will be removed from the hardware and the port will switch to L2 mode, regardless of what was configured. But the mapping will still be visible in `dcb` tool:
+When you run the `dcb app del` command, all the port mappings are removed from the hardware and the port switches to L2 mode, regardless of what was configured. But the mapping will still be visible in `dcb` tool:
 ```
 # configure some mapping
 dcb app add dev swp1 dscp-prio 10:1 20:1 30:5
@@ -101,7 +101,7 @@ dcb app show dev swp1
 > dscp-prio 20:1 30:5
 ```
 
-Changing the `default-prio` also changes the `dscp-prio` mapping. If a new `default-prio` is configured on a port then `dscp-prio` will also be updated, which might require a new mapping profile. If there are no available profiles then an error will be returned:
+Changing the `default-prio` also changes the `dscp-prio` mapping. If a new `default-prio` is configured on a port then `dscp-prio` will also be updated, which might require a new mapping profile. If there are no available profiles then an error is returned:
 
 ```
 dcb app add dev swp1 dscp-prio 10:1 20:1 30:5
@@ -111,7 +111,7 @@ dcb app add dev swp1 dscp-prio 10:1 20:1 30:5
 dcb app add dev swp1 default-prio 4
 ```
 
-When a `default-prio` config is removed, then all `dscp-prio` mappings (that were present on the port) will be deleted as well:
+When a `default-prio` config is removed, then all `dscp-prio` mappings that were present on the port, are also deleted:
 
 ```
 # this will delete any dscp-prio map on hw and change port to L2 mode
@@ -129,7 +129,7 @@ Packets that ingress the switch through a port that is set to L3 trust mode, wil
 * Remarking of user priority (UP) is not supported.
 * For packets that ingress to L2 trust port and egress from L3 trust port the DSCP is unchanged.
 * For packets that ingress to L3 trust port and egress from L2 trust port the DSCP is set to 0.
-* If there are no user DSCP mappings on egress port that matches the packet SP, the DSCP of that packet is set to 0.
+* If there are no user DSCP mappings on the egress port that matches the packet SP, the DSCP of that packet is set to 0.
 * If there are no rules configured at the egress port, and the egress port is configured to L3 trust mode, all DSCP values are rewritten to zero.
 * `dcb app del` command removes any dscp-prio mappings from hw and changes port to L2 mode.
 
@@ -146,7 +146,7 @@ Prestera hardware offloads the following queuing disciplines (qdiscs) to impleme
 * RED qdisc for congestion avoidance.
 
 ## **Scheduler (ETS qdisc)**
-In Linux, a scheduler with strict and wrr bands is implemented by using the ETS queuing discipline.
+In Linux, a scheduler with strict and WRR bands is implemented by using the ETS queuing discipline.
 For information on qdisc, see man page at https://man7.org/linux/man-pages/man8/tc-ets.8.html.
 
 ### Priomap
@@ -171,7 +171,7 @@ tc ... ets bands 8 priomap 7 6 5 4 3 2 1 0
 
 > **NOTES**:
 > * ETS supports up to 16 priorities in a `priomap`. For purposes of offloading, the only relevant priorities are 0-7. Priorities 8-15 are ignored and can be omitted when configuring ETS.
-> * The mapping of a priority to a traffic class is static and cannot be changed. If you try to change the priority mapping, the qdisc will not be offloaded and offload flag will not be set.
+> * The mapping of a priority to a traffic class is static and cannot be changed. If you try to change the priority mapping, the qdisc is not offloaded and the offload flag is not set.
 
 The `tc -s show` command lists the current ETS configuration including the full `priomap` and statistics.
 
@@ -215,7 +215,7 @@ tc qdisc replace dev swp1 parent 10:2 handle 102: \
      tbf rate 400Mbit burst 128K limit 1M
 ```
 
-### Default behavior
+### Default Bahavior
 
 The Scheduler for all traffic classes on all ports is configured to be SDWRR by default (switch initialization) as shown in the following table:
 
@@ -234,7 +234,7 @@ Default TC sched configuration
 
 If you configure different scheduler parameters (SDWRR, SP etc.) on a port, and then remove that configuration from the port (remove root ETS qdisc), the default scheduler profile (described in the table above) is applied.
 
-### Linux default scheduler behavior
+### Linux Default Scheduler Behavior
 
 When a network interface is created in Linux, the OS applies the default scheduling profile (qdisc) on that interface. The same thing happens when the last TC qdisc is removed from the port. In other words, Linux network interface always has at least one (default) queuing disciplines (qdisc) set. Not all qdiscs can be used as a default qdisc, for example:
 
@@ -287,7 +287,7 @@ tc qdisc add dev sw1p1 parent 10:1 handle 101: tbf rate 400Mbit burst 128K limit
 * Max burst value that can be set is 16M (4M for AlleyCat5X) and should be a multiple of 4k.
 * The hardware may adjust the rate value set by the user. The actual value is not shown in the show command.
 
-## **Congestion avoidance (RED qdisc)**
+## **Congestion Avoidance (RED qdisc)**
 
 Congestion avoidance is implemented by the RED queuing discipline. RED is configured on the ETS qdisc bands only. For more information see [tc-red(8)](https://man7.org/linux/man-pages/man8/tc-red.8.html).
 
@@ -321,10 +321,10 @@ The table below describes max/min value of the queue size for each supported pla
 | Aldrin2    | 36960 buffers of 256 = **9461760**  | `Max value` – 64 buffers of 256 = **16128** | 1.0
 | AlleyCat5X | 22609 buffers of 256  = **5787904** | 0 up to `Max value`                         | 0 – 1.0
 
-> **NOTE**: `Max` and `Min value` should be multiples 256.
+> **NOTE**: `Max` and `Min value` multiples of 256.
 
 ### Recommended values
-The following table shows below represents recommended values that was used for internal testing.
+The following table lists the recommended values. These were the values used for internal testing.
 
 | Platform   | Max value (bytes) | Min value (bytes) | Probability
 |------------|-------------------|-------------------|-------------
