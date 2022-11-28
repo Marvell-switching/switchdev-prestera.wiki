@@ -71,7 +71,7 @@ The user can specify multiple dscp-prio maps with a single `dcb` command:
 dcb app add dev swp1 dscp-prio 10:1 20:1 30:5
 ```
 
-But `dcb` will handles each dscp-prio pair as if it was a separate command:
+But `dcb` handles each dscp-prio pair as if it was a separate command:
 ```
 dcb app add dev swp1 dscp-prio 10:1
 dcb app add dev swp1 dscp-prio 20:1
@@ -321,7 +321,7 @@ The table below describes max/min value of the queue size for each supported pla
 | Aldrin2    | 36960 buffers of 256 = **9461760**  | `Max value` – 64 buffers of 256 = **16128** | 1.0
 | AlleyCat5X | 22609 buffers of 256  = **5787904** | 0 up to `Max value`                         | 0 – 1.0
 
-> **NOTE**: `Max` and `Min value` multiples of 256.
+> **NOTE**: `Max` and `Min value` are multiples of 256.
 
 ### Recommended values
 The following table lists the recommended values. These were the values used for internal testing.

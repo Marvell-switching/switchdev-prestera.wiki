@@ -126,7 +126,7 @@ tc filter add dev sw1p1 ingress protocol ipv6 flower skip_sw src_ip 1::2 action 
 
 > **NOTE:** some `tc` command keys support different naming (alias) for some attributes. For example, `pref` Key can be used as `prio`.
 
-#### IPv6 support
+#### IPv6 Support
 
 For chain template with matches on IPv6 addresses, filter rules without explicitly provided `protocol` are added for non-IPv6 traffic only. If you need to filter IPv6 traffic too, you have to explicitly add corresponding rules for it:
 
@@ -134,7 +134,7 @@ For chain template with matches on IPv6 addresses, filter rules without explicit
 tc qdisc add dev sw1p1 clsact
 
 # This rule applies for non-IPv6 traffic only since default template is used
-# which does include matches on IPv6 addresses
+# which includes matches on IPv6 addresses
 tc filter add dev sw1p1 ingress flower skip_sw src_mac 00:01:02:03:04:05 action drop
 
 # This rule applies for IPv6 traffic only
@@ -148,7 +148,7 @@ tc qdisc add dev sw1p1 clsact
 
 tc chain add dev sw1p1 ingress chain 0 flower src_mac 00:00:00:00:00:00
 
-# This rule applies for all traffic including IPv6 since explicit template without matches on IPv6 addresses is used
+# This rule applies for all traffic including IPv6 since an explicit template with matches on IPv6 addresses is uses
 tc filter add dev sw1p1 ingress flower skip_sw src_mac 00:01:02:03:04:05 action drop
 ```
 
