@@ -11,7 +11,7 @@ Network Configurations
   - [IGMP Snooping MDB](IGMP-Snooping-MDB)
   - [SPAN](SPAN)
 - Layer 3 
-  - [Static Route](static-route)
+  - [L3 configuration](l3-configuration)
   - [Virtual Router Interface (VRF)](virtual-router-interface-(vrf))
   - [Equal Cost Multi Path (ECMP)](equal-cost-multi-path-(ecmp))
   - [Virtual Router Redundancy Protocol (VRRP)](virtual-router-redundancy-protocol-(vrrp))

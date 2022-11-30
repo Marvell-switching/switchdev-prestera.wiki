@@ -74,6 +74,10 @@ tc filter add dev sw1p1 ingress protocol ip pref 10 flower skip_sw src_ip 192.16
 
 This adds a rule with priority (`pref`) 10, matching and dropping every IP packet with the source address `192.168.1.1`.
 
+> **NOTE:** the parameter `skip_sw` instructs the `tc` to skip the insertion of the rule to the kernel's datapath. If this keyword is omitted, the rule is inserted in both the kernel and hardware.
+
+To add the rule to kernel, e.g. filter CPU traffic, use the `skip_hw` key instead.
+
 `tc` rules (filters) are put by order of priority (`pref`). If the priority is omitted, the `tc` will generate priority automatically based on flower rule/actions provided by user. For rules with the same priority, but different match/action value, the rule is added to the end of all rules with this priority. The rule with lowest `pref` number (high priority) is executed first.
 
 To create a flower rule which drops egress IP packets with source address `192.168.1.2`, enter the following command:
@@ -116,9 +120,37 @@ tc filter add dev sw1p1 ingress protocol ip flower skip_sw ip_proto tcp action d
 tc filter add dev sw1p1 ingress preference 43 protocol ip flower skip_sw ip_proto tcp src_port 39 action trap
 
 tc filter add dev sw1p1 ingress protocol all flower skip_sw action drop
+
+tc filter add dev sw1p1 ingress protocol ipv6 flower skip_sw src_ip 1::2 action drop
 ```
 
 > **NOTE:** some `tc` command keys support different naming (alias) for some attributes. For example, `pref` Key can be used as `prio`.
+
+#### IPv6 Support
+
+For chain template with matches on IPv6 addresses, filter rules without explicitly provided `protocol` are added for non-IPv6 traffic only. If you need to filter IPv6 traffic too, you have to explicitly add corresponding rules for it:
+
+```
+tc qdisc add dev sw1p1 clsact
+
+# This rule applies for non-IPv6 traffic only since default template is used
+# which includes matches on IPv6 addresses
+tc filter add dev sw1p1 ingress flower skip_sw src_mac 00:01:02:03:04:05 action drop
+
+# This rule applies for IPv6 traffic only
+tc filter add dev sw1p1 ingress protocol ipv6 flower skip_sw src_mac 00:01:02:03:04:05 action drop
+```
+
+If chain template is explicitly provided and it does not contain matches on IPv6 addresses, then filters in that chain apply for all traffic including IPv6:
+
+```
+tc qdisc add dev sw1p1 clsact
+
+tc chain add dev sw1p1 ingress chain 0 flower src_mac 00:00:00:00:00:00
+
+# This rule applies for all traffic including IPv6 since an explicit template with matches on IPv6 addresses is uses
+tc filter add dev sw1p1 ingress flower skip_sw src_mac 00:01:02:03:04:05 action drop
+```
 
 ### Delete ACL Rules
 
@@ -167,32 +199,33 @@ tc filter add dev sw1p1 {ingress|egress} proto ip flower src_ip 1.1.1.0/2 action
 
 ### Supported Actions
 
-* drop
-* shot (same as drop)
-* pass
-* ok (same as pass)
-* trap (only for `ingress` rules)
-* goto
-* police
-* nh
-* nat
+* `drop`
+* `shot` (same as `drop`)
+* `pass`
+* `ok` (same as `pass`)
+* `trap` (only for `ingress` rules)
+* `goto` (only for `ingress` rules)
+* `police`
+* `nh`
+* `nat`
 
 ### Supported Flower Match Keys
 
-* indev DEV-NAME (useful when using qdisc blocks)
-* protocol PROTO (tc filter option, not flower filter type)
-* dst_mac MASKED-LLADDR
-* src_mac MASKED-LLADDR
-* ip_proto [ tcp | udp ] (protocol ip)
-* dst_ip PREFIX (protocol ip)
-* src_ip PREFIX (protocol ip)
-* dst_port { NUMBER | MIN_VALUE-MAX_VALUE } (ip_proto tcp|udp)
-* src_port { NUMBER | MIN_VALUE-MAX_VALUE } (ip_proto tcp|udp)
-* vlan_id
-* vlan_ethtype { ipv4 | HEX }
-* type MASKED_TYPE (ip_proto icmp)
-* code MASKED_CODE (ip_proto icmp)
+* `indev DEV-NAME` (useful when using qdisc blocks)
+* `protocol PROTO` (`tc filter` option, not `flower` filter type)
+* `dst_mac MASKED-LLADDR`
+* `src_mac MASKED-LLADDR`
+* `ip_proto [ tcp | udp ]` (`protocol [ ip | ipv6 ]`)
+* `dst_ip PREFIX` (`protocol [ ip | ipv6 ]`) <sup>1</sup>
+* `src_ip PREFIX` (`protocol [ ip | ipv6 ]`)
+* `dst_port { NUMBER | MIN_VALUE-MAX_VALUE }` (`ip_proto [ tcp | udp ]`) <sup>2</sup>
+* `src_port { NUMBER | MIN_VALUE-MAX_VALUE }` (`ip_proto [ tcp | udp ]`) <sup>2</sup>
+* `vlan_id`
+* `vlan_ethtype { ipv4 | HEX }`
+* `type MASKED_TYPE` (`ip_proto icmp`)
+* `code MASKED_CODE` (`ip_proto icmp`)
 
-**Limitation** 
+<sup>1</sup> match on destination IPv6 address (`egress proto ipv6 flower dst_ip`) is not supported on AC5x  
+<sup>2</sup> port ranges are not supported for ingress IPv6 traffic (`ingress proto ipv6`)
 
 Due to the `iproute2` `tc` issue, the `vlan_ethtype` cannot be configured with icmp type/code matches. Use `protocol ip` to configure ICMP type/code matches.
