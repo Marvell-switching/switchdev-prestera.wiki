@@ -28,7 +28,7 @@ The port Maximum Transmission Unit (MTU) can be set using the following command:
 ### Jumbo Frame Support
 
 Maximum allowed MTU is 9000 bytes. 
-MTU bigger than 1500 applicable for a packet that ші forwarded by the PP. CPU packages are limited to 1500. 
+MTU bigger than 1500 applicable for a packet that is forwarded by the PP. CPU packages are limited to 1500. 
 Packets with size bigger that 1500 and are subject to trap action will be dropped by the driver. 
 
 Support for jumbo frames is enabled by default on HW. 
