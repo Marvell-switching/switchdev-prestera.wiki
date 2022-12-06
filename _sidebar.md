@@ -18,8 +18,7 @@ Network Configurations
 - Dynamic SCT 
   - [Dynamic SCT](Dynamic-SCT)  
 - Quality of Service (QoS)
-  - [Control/Data Plane Policing](Traffic-Policing)
-  - Priority Mapping
+  - [Priority Mapping](QoS#priority-assignment)
 - Access Control Lists (ACL)
   - [ACL](ACL)
   - [Shared Block Support](Shared-Block-Support)
